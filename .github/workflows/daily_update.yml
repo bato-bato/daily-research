@@ -1,0 +1,84 @@
+name: Daily Research Digest
+
+on:
+  schedule:
+    # Chạy tự động mỗi sáng 08:37 giờ Việt Nam (01:37 UTC)
+    # Đặt lệch mốc :30 để hạn chế độ trễ hàng đợi GitHub Actions.
+    - cron: "37 1 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Chạy thử chế độ dry-run (chỉ fetch & lọc Lớp 1, không gọi Gemini và không commit)"
+        required: false
+        default: false
+        type: boolean
+      lookback_hours:
+        description: "Ghi đè số giờ quét arXiv (để trống để dùng giá trị trong config.yaml)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-research-digest
+  cancel-in-progress: false
+
+jobs:
+  fetch-and-summarize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch, filter, and summarize papers
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          INPUT_LOOKBACK_HOURS: ${{ inputs.lookback_hours }}
+        run: |
+          ARGS=()
+          if [ "$INPUT_DRY_RUN" = "true" ]; then
+            ARGS+=("--dry-run")
+          fi
+          if [ -n "$INPUT_LOOKBACK_HOURS" ]; then
+            ARGS+=("--lookback-hours" "$INPUT_LOOKBACK_HOURS")
+          fi
+          python scripts/fetch_and_summarize.py "${ARGS[@]}"
+
+      - name: Commit and push updates
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Không có bài mới hoặc không có thay đổi nào để commit."
+            exit 0
+          fi
+
+          VN_DATE=$(TZ="Asia/Ho_Chi_Minh" date +"%Y-%m-%d")
+          git add -A -- README.md seen_papers.json
+          if [ -d archive ]; then
+            git add -A -- archive
+          fi
+
+          if git diff --cached --quiet; then
+            echo "Không có thay đổi liên quan để commit."
+            exit 0
+          fi
+
+          git commit -m "docs(daily): update research digest ${VN_DATE}"
+          git push

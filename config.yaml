@@ -1,0 +1,61 @@
+# Cấu hình thu thập, lọc và tóm tắt bài báo NCKH hằng ngày
+
+sources:
+  arxiv:
+    enabled: true
+    # Danh sách chuyên mục arXiv cần theo dõi
+    categories:
+      - cs.CV
+      - cs.AI
+      - cs.LG
+    # Khung thời gian quét tính theo giờ UTC.
+    # Mặc định 96h để bao trọn đợt công bố sáng Thứ Hai (bù khoảng trễ nộp bài cuối tuần).
+    # Đã có seen_papers.json chống trùng nên nới khung giờ không gây lặp bài.
+    lookback_hours: 96
+    page_size: 200
+    max_total_results: 1000
+    request_timeout_seconds: 30
+
+  huggingface_daily:
+    enabled: true
+    api_url: "https://huggingface.co/api/daily_papers"
+    request_timeout_seconds: 20
+    # Nếu true: giữ lại bài HF Daily Papers ngay cả khi không khớp include_keywords
+    # (vẫn áp dụng exclude_keywords). Mặc định false để bám sát chủ đề đã chọn.
+    include_without_keyword_match: false
+
+filtering:
+  # Lớp 1: Lọc cứng trên tiêu đề + abstract (không phân biệt hoa/thường, khớp theo ranh giới từ)
+  # Bài phải khớp ít nhất 1 từ khóa trong danh sách này (nếu để rỗng [] sẽ lấy mọi bài trong chuyên mục).
+  include_keywords:
+    - "object detection"
+    - "vision-language"
+    - "VLM"
+    - "AI agent"
+    - "3D reconstruction"
+
+  # Loại bỏ ngay nếu tiêu đề hoặc abstract chứa bất kỳ từ khóa nào sau đây.
+  exclude_keywords:
+    - "medical"
+    - "MRI"
+    - "clinical"
+
+  # Số lượng ứng viên ưu tiên cao nhất gửi sang LLM (Lớp 2) để chọn lọc & tóm tắt.
+  # Toàn bộ các bài ứng viên còn lại qua Lớp 1 vẫn được liệt kê đầy đủ trong phần <details>.
+  max_candidates_for_llm: 35
+
+  # Tự động dọn ID cũ hơn số ngày này trong seen_papers.json để giữ file gọn nhẹ.
+  seen_retention_days: 90
+
+llm:
+  model: "gemini-2.5-flash"
+  max_papers_per_day: 5
+  temperature: 0.2
+  request_retries: 3
+
+output:
+  timezone_offset_hours: 7  # Giờ Việt Nam (UTC+7)
+  archive_dir: "archive"
+  readme_path: "README.md"
+  seen_papers_path: "seen_papers.json"
+  recent_archive_links: 10

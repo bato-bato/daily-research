@@ -2,9 +2,9 @@ name: Daily Research Digest
 
 on:
   schedule:
-    # Chạy tự động mỗi sáng 08:37 giờ Việt Nam (01:37 UTC)
-    # Đặt lệch mốc :30 để hạn chế độ trễ hàng đợi GitHub Actions.
-    - cron: "37 1 * * *"
+    # Chạy tự động mỗi sáng 07:47 giờ Việt Nam (00:47 UTC) để sẵn sàng trước 08:00 sáng.
+    # Đặt lệch mốc :00 để hạn chế độ trễ hàng đợi GitHub Actions.
+    - cron: "47 0 * * *"
   workflow_dispatch:
     inputs:
       dry_run:

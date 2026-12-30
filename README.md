@@ -179,7 +179,7 @@ Hệ thống tự động thu thập, lọc 2 lớp và tóm tắt các bài bá
 
 ## Cách hoạt động
 
-1. **Lịch chạy tự động:** GitHub Actions chạy mỗi sáng lúc **08:37 giờ Việt Nam (`37 1 * * *` UTC)** và hỗ trợ chạy tay qua `workflow_dispatch`.
+1. **Lịch chạy tự động:** GitHub Actions chạy mỗi sáng lúc **07:47 giờ Việt Nam (`47 0 * * *` UTC)** để sẵn sàng trước 08:00 sáng, và hỗ trợ chạy tay qua `workflow_dispatch`.
 2. **Thu thập & Hợp nhất:** Kéo bài mới từ **arXiv API** (mặc định 96h để bao trọn cuối tuần) kết hợp **Hugging Face Daily Papers** (bổ sung lượt upvote và link GitHub), khử trùng bằng `arXiv ID` (bỏ suffix `v1/v2`) và đối chiếu `seen_papers.json`.
 3. **Lọc 2 lớp:**
    - **Lớp 1 (Rule-based trong `config.yaml`):** Lọc theo chuyên mục arXiv, `include_keywords` và `exclude_keywords`.

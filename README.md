@@ -1,6 +1,6 @@
 # Daily Research Digest (NCKH Tự Động)
 
-Hệ thống tự động thu thập, lọc 2 lớp và tóm tắt các bài báo nghiên cứu khoa học mới mỗi sáng từ **arXiv** và **Hugging Face Daily Papers**, chạy hoàn toàn miễn phí trên **GitHub Actions** với **OpenAI (`gpt-4o-mini`, mặc định)** hoặc **Gemini (`gemini-2.5-flash`)**.
+Bản tin nghiên cứu khoa học tự động cập nhật mỗi sáng — giúp theo dõi nhanh các công trình AI và Thị giác máy tính mới nhất từ **arXiv** và **Hugging Face Daily Papers** mà không bị quá tải thông tin.
 
 ---
 
@@ -179,27 +179,8 @@ Hệ thống tự động thu thập, lọc 2 lớp và tóm tắt các bài bá
 
 ## Cách hoạt động
 
-1. **Lịch chạy tự động:** GitHub Actions chạy mỗi sáng lúc **07:47 giờ Việt Nam (`47 0 * * *` UTC)** để sẵn sàng trước 08:00 sáng, và hỗ trợ chạy tay qua `workflow_dispatch`.
-2. **Thu thập & Hợp nhất:** Kéo bài mới từ **arXiv API** (mặc định 96h để bao trọn cuối tuần) kết hợp **Hugging Face Daily Papers** (bổ sung lượt upvote và link GitHub), khử trùng bằng `arXiv ID` (bỏ suffix `v1/v2`) và đối chiếu `seen_papers.json`.
-3. **Lọc 2 lớp:**
-   - **Lớp 1 (Rule-based trong `config.yaml`):** Lọc theo chuyên mục arXiv, `include_keywords` và `exclude_keywords`.
-   - **Lớp 2 (LLM — OpenAI `gpt-4o-mini` mặc định, hoặc Gemini / OpenAI-compatible):** Dùng Structured Output theo quy trình 2 bước (chọn lọc → tóm tắt theo lô) để lấy tối đa `max_papers_per_day` (mặc định 20 bài) chất lượng và sát chủ đề nhất rồi tóm tắt tiếng Việt. Toàn bộ các bài ứng viên còn lại qua Lớp 1 vẫn được liệt kê trong phần mở rộng `<details>`.
-4. **Xuất bản:** Lưu chi tiết vào `archive/YYYY-MM/YYYY-MM-DD.md`, cập nhật `README.md`, cập nhật `seen_papers.json` và tự động commit/push khi có thay đổi.
-
-## Chạy thử local
-
-```bash
-python -m venv .venv
-# Windows PowerShell:
-.venv\Scripts\Activate.ps1
-# Linux/macOS:
-# source .venv/bin/activate
-
-pip install -r requirements.txt
-
-# 1. Dry-run (chỉ fetch + lọc Lớp 1, không cần API key, không ghi file)
-python scripts/fetch_and_summarize.py --dry-run
-
-# 2. Chạy đầy đủ local (tạo file .env từ .env.example và điền OPENAI_API_KEY)
-python scripts/fetch_and_summarize.py
-```
+- **Cập nhật tự động mỗi sáng:** Bản tin mới được tổng hợp tự động trước 08:00 sáng (giờ Việt Nam) hằng ngày, giúp bạn nắm bắt nhanh các nghiên cứu mới mà không phải tự tìm kiếm thủ công.
+- **Tổng hợp đa nguồn & chống trùng lặp:** Kết hợp bài mới công bố từ **arXiv** với các bài đang được cộng đồng quan tâm trên **Hugging Face Daily Papers** (kèm lượt bình chọn và liên kết mã nguồn nếu có), đồng thời loại bỏ bài đã xuất hiện trước đó để bản tin luôn mới.
+- **Sàng lọc sát chuyên môn:** Lọc đúng lĩnh vực và chủ đề quan tâm, loại bỏ nội dung ngoài phạm vi để giảm nhiễu giữa hàng trăm bài báo công bố mỗi ngày.
+- **Tóm tắt cô đọng bằng tiếng Việt:** Chọn lọc các bài nổi bật nhất để tóm tắt theo 3 ý chính (*Bài toán*, *Ý tưởng cốt lõi*, *Điểm nổi bật*), giúp đánh giá nhanh giá trị của từng bài trước khi đọc toàn văn — đồng thời vẫn liệt kê đầy đủ các bài liên quan khác ở cuối bản tin để không bỏ sót.
+- **Lưu trữ theo lịch sử:** Mỗi bản tin ngày đều được lưu lại gọn gàng theo tháng và ngày để tiện tra cứu lại bất cứ lúc nào.

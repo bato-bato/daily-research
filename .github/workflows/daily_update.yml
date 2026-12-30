@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Chạy thử chế độ dry-run (chỉ fetch & lọc Lớp 1, không gọi Gemini và không commit)"
+        description: "Chạy thử chế độ dry-run (chỉ fetch & lọc Lớp 1, không gọi LLM và không commit)"
         required: false
         default: false
         type: boolean
@@ -45,6 +45,8 @@ jobs:
 
       - name: Fetch, filter, and summarize papers
         env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           INPUT_DRY_RUN: ${{ inputs.dry_run }}
           INPUT_LOOKBACK_HOURS: ${{ inputs.lookback_hours }}

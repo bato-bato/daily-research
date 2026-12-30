@@ -48,7 +48,16 @@ filtering:
   seen_retention_days: 90
 
 llm:
-  model: "gemini-2.5-flash"
+  # Nhà cung cấp LLM: "openai" (mặc định) hoặc "gemini"
+  provider: "openai"
+  # Gợi ý model:
+  #   - OpenAI: "gpt-4o-mini" (rẻ, ổn định, hỗ trợ Structured Output tốt) hoặc "gpt-4.1-mini"
+  #   - Gemini: "gemini-2.5-flash" (đổi provider thành "gemini")
+  model: "gpt-4o-mini"
+  # Tùy chọn khi provider="openai" muốn dùng endpoint tương thích OpenAI (VD OpenRouter):
+  #   base_url: "https://openrouter.ai/api/v1"
+  # Để trống "" để gọi thẳng OpenAI API chính thức.
+  base_url: ""
   max_papers_per_day: 5
   temperature: 0.2
   request_retries: 3

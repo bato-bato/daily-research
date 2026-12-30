@@ -183,7 +183,7 @@ Hệ thống tự động thu thập, lọc 2 lớp và tóm tắt các bài bá
 2. **Thu thập & Hợp nhất:** Kéo bài mới từ **arXiv API** (mặc định 96h để bao trọn cuối tuần) kết hợp **Hugging Face Daily Papers** (bổ sung lượt upvote và link GitHub), khử trùng bằng `arXiv ID` (bỏ suffix `v1/v2`) và đối chiếu `seen_papers.json`.
 3. **Lọc 2 lớp:**
    - **Lớp 1 (Rule-based trong `config.yaml`):** Lọc theo chuyên mục arXiv, `include_keywords` và `exclude_keywords`.
-   - **Lớp 2 (LLM — OpenAI `gpt-4o-mini` mặc định, hoặc Gemini / OpenAI-compatible):** Dùng Structured Output chọn tối đa `max_papers_per_day` (mặc định 5 bài) chất lượng và sát chủ đề nhất rồi tóm tắt tiếng Việt. Toàn bộ các bài ứng viên còn lại qua Lớp 1 vẫn được liệt kê trong phần mở rộng `<details>`.
+   - **Lớp 2 (LLM — OpenAI `gpt-4o-mini` mặc định, hoặc Gemini / OpenAI-compatible):** Dùng Structured Output theo quy trình 2 bước (chọn lọc → tóm tắt theo lô) để lấy tối đa `max_papers_per_day` (mặc định 20 bài) chất lượng và sát chủ đề nhất rồi tóm tắt tiếng Việt. Toàn bộ các bài ứng viên còn lại qua Lớp 1 vẫn được liệt kê trong phần mở rộng `<details>`.
 4. **Xuất bản:** Lưu chi tiết vào `archive/YYYY-MM/YYYY-MM-DD.md`, cập nhật `README.md`, cập nhật `seen_papers.json` và tự động commit/push khi có thay đổi.
 
 ## Chạy thử local

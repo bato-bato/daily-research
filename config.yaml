@@ -42,7 +42,7 @@ filtering:
 
   # Số lượng ứng viên ưu tiên cao nhất gửi sang LLM (Lớp 2) để chọn lọc & tóm tắt.
   # Toàn bộ các bài ứng viên còn lại qua Lớp 1 vẫn được liệt kê đầy đủ trong phần <details>.
-  max_candidates_for_llm: 35
+  max_candidates_for_llm: 60
 
   # Tự động dọn ID cũ hơn số ngày này trong seen_papers.json để giữ file gọn nhẹ.
   seen_retention_days: 90
@@ -58,7 +58,9 @@ llm:
   #   base_url: "https://openrouter.ai/api/v1"
   # Để trống "" để gọi thẳng OpenAI API chính thức.
   base_url: ""
-  max_papers_per_day: 5
+  max_papers_per_day: 20
+  # Chia nhỏ số bài cần tóm tắt thành từng lô (mặc định 10 bài/lô) để chống nhầm lẫn & giữ chất lượng cao.
+  summary_batch_size: 10
   temperature: 0.2
   request_retries: 3
 

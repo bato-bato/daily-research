@@ -24,7 +24,7 @@ import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, TypeVar
 
 import requests
 import yaml
@@ -96,9 +96,22 @@ class Paper:
         return self.published_utc.strftime("%Y-%m-%d")
 
 
+TModel = TypeVar("TModel", bound=BaseModel)
+
+
+class PaperSelectionResponse(BaseModel):
+    selected_indices: list[int] = Field(
+        default_factory=list,
+        description=(
+            "Danh sách các số thứ tự nguyên (candidate_index) của tối đa max_papers bài báo "
+            "chất lượng và sát chủ đề nhất, xếp theo độ ưu tiên giảm dần."
+        ),
+    )
+
+
 class SelectedPaperSummary(BaseModel):
-    paper_id: str = Field(
-        description="Chính xác mã arXiv ID của bài báo trong danh sách ứng viên (không có version v1/v2)."
+    candidate_index: int = Field(
+        description="Chính xác số thứ tự (1, 2, 3...) của bài báo trong danh sách cần tóm tắt."
     )
     problem: str = Field(
         description="Bài toán nghiên cứu cần giải quyết (đúng 1 câu ngắn gọn bằng tiếng Việt)."
@@ -117,7 +130,7 @@ class SelectedPaperSummary(BaseModel):
 class DailyDigestResponse(BaseModel):
     selected_papers: list[SelectedPaperSummary] = Field(
         default_factory=list,
-        description="Danh sách các bài báo chất lượng và sát chủ đề nhất, xếp theo độ ưu tiên giảm dần.",
+        description="Danh sách tóm tắt đầy đủ cho từng bài báo trong lô, giữ nguyên đúng candidate_index.",
     )
 
 
@@ -620,107 +633,103 @@ def filter_and_rank_papers(
 
 
 # ---------------------------------------------------------------------------
-# Bước 3: Lọc Lớp 2 & Tóm tắt bằng LLM (OpenAI / OpenAI-compatible & Gemini)
+# Bước 3: Lọc Lớp 2 & Tóm tắt bằng LLM (2 bước: Chọn lọc -> Tóm tắt theo lô)
 # ---------------------------------------------------------------------------
 
 
-def build_llm_prompt(
+def build_selection_prompt(
     candidates: list[Paper],
     max_papers: int,
     include_keywords: list[str],
     categories: list[str],
 ) -> str:
-    """Tạo prompt rõ ràng cho LLM để chọn lọc & tóm tắt bằng tiếng Việt."""
+    """Tạo prompt Bước 2A: chọn ra tối đa max_papers số thứ tự (candidate_index) tốt nhất."""
     topics_str = ", ".join(include_keywords) if include_keywords else ", ".join(categories)
 
     blocks: list[str] = []
     for idx, paper in enumerate(candidates, start=1):
-        meta_parts = [f"ID: {paper.paper_id}"]
+        meta_parts: list[str] = []
         if paper.categories:
             meta_parts.append(f"Chuyên mục: {', '.join(paper.categories[:4])}")
         if paper.matched_keywords:
-            meta_parts.append(f"Từ khóa khớp: {', '.join(paper.matched_keywords)}")
+            meta_parts.append(f"Từ khóa: {', '.join(paper.matched_keywords)}")
         if "huggingface" in paper.sources:
-            meta_parts.append(f"HF Daily Papers: {paper.hf_upvotes} upvotes")
+            meta_parts.append(f"HF Daily: {paper.hf_upvotes} upvotes")
         if paper.github_url:
-            meta_parts.append(f"Code: {paper.github_url}")
-        if paper.comment:
-            meta_parts.append(f"Ghi chú tác giả: {paper.comment[:200]}")
+            meta_parts.append("Có GitHub code")
+        meta_line = f" | {' | '.join(meta_parts)}" if meta_parts else ""
+        snippet = paper.abstract[:450] + ("..." if len(paper.abstract) > 450 else "")
+        blocks.append(f"[{idx}] {paper.title}{meta_line}\nTóm tắt ngắn: {snippet}")
 
-        blocks.append(
-            f"[{idx}] {' | '.join(meta_parts)}\n"
-            f"Tiêu đề: {paper.title}\n"
-            f"Tóm tắt: {paper.abstract}"
-        )
+    candidates_text = "\n\n".join(blocks)
+    return f"""Bạn là một nhà nghiên cứu AI cấp cao đang tuyển chọn bài báo cho bản tin NCKH hằng ngày.
 
-    candidates_text = "\n\n---\n\n".join(blocks)
+### Nhiệm vụ
+Từ danh sách {len(candidates)} ứng viên dưới đây (đánh số từ 1 đến {len(candidates)}), hãy chọn ra tối đa **{max_papers} bài báo** chất lượng nhất, có đóng góp kỹ thuật rõ ràng và sát nhất với các chủ đề: **{topics_str}**.
 
-    return f"""Bạn là một nhà nghiên cứu AI cấp cao đang biên tập bản tin NCKH hằng ngày bằng tiếng Việt.
-
-### Mục tiêu
-Từ danh sách {len(candidates)} bài báo ứng viên dưới đây, hãy chọn ra tối đa **{max_papers} bài báo** chất lượng nhất, có đóng góp kỹ thuật rõ ràng và sát nhất với các chủ đề quan tâm: **{topics_str}**.
-
-### Tiêu chí ưu tiên khi chọn bài
-1. Sát chủ đề quan tâm và có ý tưởng mới/thực tiễn rõ ràng (tránh các bài survey quá chung chung nếu có bài kỹ thuật tốt hơn).
-2. Ưu tiên bài có kết quả thực nghiệm/benchmark thuyết phục, có mã nguồn mở (GitHub) hoặc được cộng đồng quan tâm (HF Daily Papers upvotes).
-3. Nếu danh sách ứng viên có ít hơn {max_papers} bài thực sự liên quan, chỉ chọn đúng số bài xứng đáng (không cố chọn bài lệch chủ đề).
-
-### Yêu cầu viết tóm tắt cho từng bài được chọn
-- `paper_id`: Sao chép **chính xác tuyệt đối** mã ID của bài trong danh sách (ví dụ `2612.12345`), không thêm version `v1/v2`.
-- `problem`: Đúng **1 câu** tiếng Việt nêu rõ bài toán/nút thắt nghiên cứu cần giải quyết.
-- `core_idea`: **1–2 câu** tiếng Việt nêu phương pháp/kiến trúc cốt lõi (giữ nguyên thuật ngữ chuyên ngành tiếng Anh phổ biến như VLM, zero-shot, 3D Gaussian Splatting, benchmark... khi tự nhiên hơn).
-- `highlights`: **1–2 câu** tiếng Việt nêu kết quả benchmark nổi bật, ứng dụng thực tế hoặc thông tin mở mã nguồn/dataset (chỉ nêu thông tin thực sự có trong tiêu đề/tóm tắt/ghi chú, tuyệt đối không bịa số liệu hay bịa link).
+### Tiêu chí ưu tiên
+1. Sát chủ đề quan tâm và có phương pháp/ý tưởng mới rõ ràng (ưu tiên bài nghiên cứu kỹ thuật thực chất hơn bài survey chung chung).
+2. Ưu tiên bài có benchmark/thực nghiệm thuyết phục, có mã nguồn mở (GitHub) hoặc được cộng đồng quan tâm (HF Daily upvotes).
+3. Đa dạng hóa các hướng nhỏ trong danh sách chủ đề thay vì chọn trùng lặp quá nhiều bài cùng một ngách hẹp.
+4. Trả về danh sách `selected_indices` gồm đúng các số nguyên trong khoảng 1..{len(candidates)}, sắp xếp từ đáng đọc nhất đến ít hơn (chọn đúng tối đa {max_papers} bài nếu có đủ bài xứng đáng).
 
 ### Danh sách ứng viên
 {candidates_text}
 """
 
 
-def validate_llm_selection(
-    parsed_result: DailyDigestResponse,
-    candidates: list[Paper],
-    max_papers: int,
-) -> list[tuple[Paper, SelectedPaperSummary]]:
-    """Đối chiếu paper_id LLM trả về với danh sách ứng viên thật để chống bịa link/ID."""
-    candidates_by_id = {p.paper_id: p for p in candidates}
-    validated: list[tuple[Paper, SelectedPaperSummary]] = []
-    used_ids: set[str] = set()
+def build_summarization_prompt(batch: list[Paper]) -> str:
+    """Tạo prompt Bước 2B: tóm tắt đầy đủ từng bài trong lô theo đúng candidate_index."""
+    blocks: list[str] = []
+    for idx, paper in enumerate(batch, start=1):
+        meta_parts = [f"ID: {paper.paper_id}"]
+        if paper.categories:
+            meta_parts.append(f"Chuyên mục: {', '.join(paper.categories[:4])}")
+        if "huggingface" in paper.sources:
+            meta_parts.append(f"HF Daily: {paper.hf_upvotes} upvotes")
+        if paper.github_url:
+            meta_parts.append(f"Code: {paper.github_url}")
+        if paper.comment:
+            meta_parts.append(f"Ghi chú: {paper.comment[:200]}")
 
-    for item in parsed_result.selected_papers:
-        norm_id = normalize_arxiv_id(item.paper_id) or item.paper_id.strip()
-        paper = candidates_by_id.get(norm_id)
-        if paper is None:
-            logger.warning("Bỏ qua paper_id không khớp danh sách ứng viên từ LLM: %r", item.paper_id)
-            continue
-        if paper.paper_id in used_ids:
-            continue
-        used_ids.add(paper.paper_id)
-        validated.append((paper, item))
-        if len(validated) >= max_papers:
-            break
+        blocks.append(
+            f"=== BÀI SỐ {idx} ({' | '.join(meta_parts)}) ===\n"
+            f"Tiêu đề: {paper.title}\n"
+            f"Tóm tắt gốc: {paper.abstract}"
+        )
 
-    return validated
+    batch_text = "\n\n".join(blocks)
+    return f"""Bạn là biên tập viên nghiên cứu AI viết bản tin NCKH bằng tiếng Việt.
+
+### Nhiệm vụ
+Hãy tóm tắt **ĐẦY ĐỦ tất cả {len(batch)} bài báo** dưới đây, theo đúng thứ tự `candidate_index` từ `1` đến `{len(batch)}`. Không bỏ sót bài nào và tuyệt đối không trộn nội dung giữa các bài.
+
+### Yêu cầu cho từng bài
+- `candidate_index`: Đúng số thứ tự của bài (`1` đến `{len(batch)}`).
+- `problem`: Đúng **1 câu** tiếng Việt nêu rõ bài toán/nút thắt nghiên cứu của bài đó.
+- `core_idea`: **1–2 câu** tiếng Việt nêu phương pháp/kiến trúc cốt lõi (giữ thuật ngữ tiếng Anh quen thuộc như VLM, VLA, zero-shot, 3D Gaussian Splatting, benchmark... khi tự nhiên hơn).
+- `highlights`: **1–2 câu** tiếng Việt nêu kết quả benchmark chính, ứng dụng thực tế hoặc mã nguồn/dataset mở (chỉ dùng thông tin có trong bài, không bịa số liệu hay bịa link).
+
+### Danh sách {len(batch)} bài cần tóm tắt
+{batch_text}
+"""
 
 
-def select_and_summarize_with_openai(
-    candidates: list[Paper],
+def _call_openai_structured(
     *,
     api_key: str,
+    base_url: str,
     model_name: str,
-    max_papers: int,
+    system_prompt: str,
+    user_prompt: str,
+    response_model: type[TModel],
+    json_fallback_hint: str,
     temperature: float | None,
-    include_keywords: list[str],
-    categories: list[str],
-    base_url: str = "",
     retries: int = 3,
-) -> list[tuple[Paper, SelectedPaperSummary]]:
-    """Gọi OpenAI (hoặc endpoint tương thích OpenAI) với Structured Output."""
+) -> TModel:
+    """Gọi OpenAI (hoặc endpoint tương thích) trả về đối tượng Pydantic chuẩn hóa."""
     from openai import OpenAI
 
-    if not candidates:
-        return []
-
-    prompt = build_llm_prompt(candidates, max_papers, include_keywords, categories)
     resolved_base_url = base_url.strip() or "https://api.openai.com/v1"
     client = OpenAI(
         api_key=api_key.strip(),
@@ -728,34 +737,17 @@ def select_and_summarize_with_openai(
         timeout=120.0,
     )
 
-    endpoint_note = f" via {resolved_base_url}" if base_url.strip() else ""
-    logger.info(
-        "Đang gửi %d ứng viên sang OpenAI (%s%s, chọn tối đa %d bài)...",
-        len(candidates),
-        model_name,
-        endpoint_note,
-        max_papers,
-    )
-
     messages = [
-        {
-            "role": "system",
-            "content": (
-                "Bạn là biên tập viên nghiên cứu AI chuyên nghiệp. "
-                "Luôn trả về đúng JSON theo schema yêu cầu, viết tiếng Việt tự nhiên, chính xác, không bịa thông tin."
-            ),
-        },
-        {"role": "user", "content": prompt},
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": user_prompt},
     ]
 
-    # Một số reasoning model (o1/o3/o4/gpt-5) không nhận tham số temperature tùy chỉnh
     model_lower = model_name.lower()
     use_temperature = temperature is not None and not model_lower.startswith(
         ("o1", "o3", "o4", "gpt-5")
     )
 
     last_exc: Exception | None = None
-    parsed_result: DailyDigestResponse | None = None
     use_json_object_fallback = False
 
     for attempt in range(1, retries + 1):
@@ -768,27 +760,19 @@ def select_and_summarize_with_openai(
                 completion = client.chat.completions.parse(
                     model=model_name,
                     messages=messages,
-                    response_format=DailyDigestResponse,
+                    response_format=response_model,
                     **extra_kwargs,
                 )
                 msg = completion.choices[0].message
-                if msg.parsed is not None:
-                    parsed_result = msg.parsed
-                elif msg.content:
-                    parsed_result = DailyDigestResponse.model_validate_json(msg.content)
-                else:
-                    raise ValueError("OpenAI trả về phản hồi rỗng.")
+                if isinstance(msg.parsed, response_model):
+                    return msg.parsed
+                if msg.content:
+                    return response_model.model_validate_json(msg.content)
+                raise ValueError("OpenAI trả về phản hồi rỗng.")
             else:
                 json_messages = [
-                    {
-                        "role": "system",
-                        "content": (
-                            'Trả về JSON hợp lệ theo dạng: '
-                            '{"selected_papers": [{"paper_id": "...", "problem": "...", '
-                            '"core_idea": "...", "highlights": "..."}]}. Không kèm văn bản ngoài JSON.'
-                        ),
-                    },
-                    {"role": "user", "content": prompt},
+                    {"role": "system", "content": json_fallback_hint},
+                    {"role": "user", "content": user_prompt},
                 ]
                 completion = client.chat.completions.create(
                     model=model_name,
@@ -799,18 +783,19 @@ def select_and_summarize_with_openai(
                 content = completion.choices[0].message.content or ""
                 if not content.strip():
                     raise ValueError("OpenAI trả về nội dung JSON rỗng.")
-                parsed_result = DailyDigestResponse.model_validate_json(content)
-            break
+                return response_model.model_validate_json(content)
         except Exception as exc:  # noqa: BLE001
             last_exc = exc
             err_text = str(exc).lower()
             if "temperature" in err_text and use_temperature:
-                logger.warning("Model %s không hỗ trợ temperature tùy chỉnh; thử lại không truyền temperature.", model_name)
+                logger.warning(
+                    "Model %s không hỗ trợ temperature tùy chỉnh; thử lại không truyền temperature.",
+                    model_name,
+                )
                 use_temperature = False
                 continue
-            if (
-                not use_json_object_fallback
-                and ("json_schema" in err_text or "response_format" in err_text)
+            if not use_json_object_fallback and (
+                "json_schema" in err_text or "response_format" in err_text
             ):
                 logger.warning(
                     "Endpoint không hỗ trợ strict json_schema; chuyển sang chế độ json_object fallback."
@@ -830,51 +815,29 @@ def select_and_summarize_with_openai(
                 )
                 time.sleep(wait)
 
-    if parsed_result is None:
-        cause_note = (
-            f" ({last_exc.__cause__})"
-            if last_exc is not None and last_exc.__cause__
-            else ""
-        )
-        raise RuntimeError(
-            f"Gọi OpenAI API thất bại sau {retries} lần thử: {last_exc}{cause_note}"
-        )
-
-    validated = validate_llm_selection(parsed_result, candidates, max_papers)
-    logger.info("OpenAI đã chọn và tóm tắt thành công %d bài báo.", len(validated))
-    return validated
+    cause_note = (
+        f" ({last_exc.__cause__})"
+        if last_exc is not None and last_exc.__cause__
+        else ""
+    )
+    raise RuntimeError(f"Gọi OpenAI API thất bại sau {retries} lần thử: {last_exc}{cause_note}")
 
 
-def select_and_summarize_with_gemini(
-    candidates: list[Paper],
+def _call_gemini_structured(
     *,
     api_key: str,
     model_name: str,
-    max_papers: int,
+    prompt: str,
+    response_model: type[TModel],
     temperature: float,
-    include_keywords: list[str],
-    categories: list[str],
     retries: int = 3,
-) -> list[tuple[Paper, SelectedPaperSummary]]:
-    """Gọi Gemini SDK (google-genai) với Structured Output để chọn & tóm tắt bài."""
+) -> TModel:
+    """Gọi Gemini SDK (google-genai) trả về đối tượng Pydantic chuẩn hóa."""
     from google import genai
     from google.genai import types
 
-    if not candidates:
-        return []
-
-    prompt = build_llm_prompt(candidates, max_papers, include_keywords, categories)
-    client = genai.Client(api_key=api_key)
-
-    logger.info(
-        "Đang gửi %d ứng viên sang Gemini (%s, chọn tối đa %d bài)...",
-        len(candidates),
-        model_name,
-        max_papers,
-    )
-
+    client = genai.Client(api_key=api_key.strip())
     last_exc: Exception | None = None
-    parsed_result: DailyDigestResponse | None = None
 
     for attempt in range(1, retries + 1):
         try:
@@ -884,17 +847,14 @@ def select_and_summarize_with_gemini(
                 config=types.GenerateContentConfig(
                     temperature=temperature,
                     response_mime_type="application/json",
-                    response_schema=DailyDigestResponse,
+                    response_schema=response_model,
                 ),
             )
-
-            if isinstance(response.parsed, DailyDigestResponse):
-                parsed_result = response.parsed
-            elif response.text:
-                parsed_result = DailyDigestResponse.model_validate_json(response.text)
-            else:
-                raise ValueError("Gemini trả về phản hồi rỗng.")
-            break
+            if isinstance(response.parsed, response_model):
+                return response.parsed
+            if response.text:
+                return response_model.model_validate_json(response.text)
+            raise ValueError("Gemini trả về phản hồi rỗng.")
         except Exception as exc:  # noqa: BLE001
             last_exc = exc
             if attempt < retries:
@@ -908,12 +868,171 @@ def select_and_summarize_with_gemini(
                 )
                 time.sleep(wait)
 
-    if parsed_result is None:
-        raise RuntimeError(f"Gọi Gemini thất bại sau {retries} lần thử: {last_exc}")
+    raise RuntimeError(f"Gọi Gemini thất bại sau {retries} lần thử: {last_exc}")
 
-    validated = validate_llm_selection(parsed_result, candidates, max_papers)
-    logger.info("Gemini đã chọn và tóm tắt thành công %d bài báo.", len(validated))
-    return validated
+
+def select_and_summarize_papers(
+    candidates: list[Paper],
+    *,
+    provider: str,
+    api_key: str,
+    model_name: str,
+    max_papers: int,
+    summary_batch_size: int,
+    temperature: float,
+    include_keywords: list[str],
+    categories: list[str],
+    base_url: str = "",
+    retries: int = 3,
+) -> list[tuple[Paper, SelectedPaperSummary]]:
+    """
+    Lớp 2 gồm 2 bước tách biệt để chống nhầm ID và tóm tắt đủ số lượng lớn (VD 20 bài):
+      - Bước 2A: Chọn danh sách số thứ tự (candidate_index) tối đa max_papers bài tốt nhất.
+      - Bước 2B: Chia các bài đã chọn thành từng lô nhỏ (mặc định 10 bài/lô) để tóm tắt tiếng Việt.
+    """
+    if not candidates or max_papers <= 0:
+        return []
+
+    def invoke_structured(
+        prompt: str,
+        response_model: type[TModel],
+        system_prompt: str,
+        json_fallback_hint: str,
+    ) -> TModel:
+        if provider == "openai":
+            return _call_openai_structured(
+                api_key=api_key,
+                base_url=base_url,
+                model_name=model_name,
+                system_prompt=system_prompt,
+                user_prompt=prompt,
+                response_model=response_model,
+                json_fallback_hint=json_fallback_hint,
+                temperature=temperature,
+                retries=retries,
+            )
+        if provider == "gemini":
+            return _call_gemini_structured(
+                api_key=api_key,
+                model_name=model_name,
+                prompt=prompt,
+                response_model=response_model,
+                temperature=temperature,
+                retries=retries,
+            )
+        raise ValueError(f"Provider không được hỗ trợ: {provider!r}")
+
+    endpoint_note = f" via {base_url.strip()}" if (provider == "openai" and base_url.strip()) else ""
+
+    # Bước 2A: Chọn lọc danh sách bài cần tóm tắt
+    if len(candidates) <= max_papers:
+        chosen_papers = list(candidates)
+        logger.info(
+            "Số ứng viên (%d) <= max_papers (%d), chuyển thẳng toàn bộ sang bước tóm tắt.",
+            len(candidates),
+            max_papers,
+        )
+    else:
+        logger.info(
+            "Bước 2A — Gửi %d ứng viên sang %s (%s%s) để chọn top %d bài...",
+            len(candidates),
+            provider.upper(),
+            model_name,
+            endpoint_note,
+            max_papers,
+        )
+        selection_prompt = build_selection_prompt(
+            candidates, max_papers, include_keywords, categories
+        )
+        selection_resp = invoke_structured(
+            prompt=selection_prompt,
+            response_model=PaperSelectionResponse,
+            system_prompt=(
+                "Bạn là biên tập viên nghiên cứu AI. "
+                "Trả về JSON chứa danh sách selected_indices hợp lệ của các bài báo đáng đọc nhất."
+            ),
+            json_fallback_hint=(
+                'Trả về JSON hợp lệ dạng {"selected_indices": [1, 2, 3]}. Không kèm văn bản ngoài JSON.'
+            ),
+        )
+
+        chosen_papers = []
+        seen_indices: set[int] = set()
+        for raw_idx in selection_resp.selected_indices:
+            if not isinstance(raw_idx, int) or raw_idx < 1 or raw_idx > len(candidates):
+                logger.warning("Bỏ qua candidate_index ngoài phạm vi từ LLM: %r", raw_idx)
+                continue
+            if raw_idx in seen_indices:
+                continue
+            seen_indices.add(raw_idx)
+            chosen_papers.append(candidates[raw_idx - 1])
+            if len(chosen_papers) >= max_papers:
+                break
+
+        logger.info("Bước 2A hoàn tất: đã chọn %d bài báo.", len(chosen_papers))
+
+    if not chosen_papers:
+        return []
+
+    # Bước 2B: Tóm tắt theo từng lô nhỏ (batch) để đảm bảo chính xác 100% từng bài
+    batch_size = max(1, summary_batch_size)
+    total_batches = (len(chosen_papers) + batch_size - 1) // batch_size
+    results: list[tuple[Paper, SelectedPaperSummary]] = []
+
+    for batch_num, offset in enumerate(range(0, len(chosen_papers), batch_size), start=1):
+        batch = chosen_papers[offset : offset + batch_size]
+        logger.info(
+            "Bước 2B — Tóm tắt lô %d/%d (%d bài) với %s (%s)...",
+            batch_num,
+            total_batches,
+            len(batch),
+            provider.upper(),
+            model_name,
+        )
+        summary_prompt = build_summarization_prompt(batch)
+        summary_resp = invoke_structured(
+            prompt=summary_prompt,
+            response_model=DailyDigestResponse,
+            system_prompt=(
+                "Bạn là biên tập viên nghiên cứu AI chuyên nghiệp. "
+                "Tóm tắt đầy đủ từng bài theo đúng candidate_index bằng tiếng Việt tự nhiên, không bịa thông tin."
+            ),
+            json_fallback_hint=(
+                'Trả về JSON hợp lệ dạng {"selected_papers": [{"candidate_index": 1, '
+                '"problem": "...", "core_idea": "...", "highlights": "..."}]}. Không kèm văn bản ngoài JSON.'
+            ),
+        )
+
+        by_idx: dict[int, SelectedPaperSummary] = {}
+        for item in summary_resp.selected_papers:
+            if 1 <= item.candidate_index <= len(batch) and item.candidate_index not in by_idx:
+                by_idx[item.candidate_index] = item
+            else:
+                logger.warning(
+                    "Bỏ qua candidate_index không hợp lệ/trùng trong lô %d: %r",
+                    batch_num,
+                    item.candidate_index,
+                )
+
+        for idx, paper in enumerate(batch, start=1):
+            summary = by_idx.get(idx)
+            if summary is None:
+                logger.warning(
+                    "LLM không trả về tóm tắt cho bài [%s] (vị trí %d trong lô %d).",
+                    paper.paper_id,
+                    idx,
+                    batch_num,
+                )
+                continue
+            results.append((paper, summary))
+
+    logger.info(
+        "Hoàn tất Lớp 2 (%s): đã tóm tắt thành công %d/%d bài báo.",
+        provider.upper(),
+        len(results),
+        len(chosen_papers),
+    )
+    return results
 
 
 # ---------------------------------------------------------------------------
@@ -1303,55 +1422,52 @@ def main() -> int:
 
     # 3. Lọc Lớp 2 & Tóm tắt bằng LLM (OpenAI mặc định hoặc Gemini)
     provider = str(llm_cfg.get("provider", "openai")).strip().lower()
-    max_papers = int(llm_cfg.get("max_papers_per_day", 5))
+    max_papers = int(llm_cfg.get("max_papers_per_day", 20))
+    summary_batch_size = int(llm_cfg.get("summary_batch_size", 10))
     temperature = float(llm_cfg.get("temperature", 0.2))
     retries = int(llm_cfg.get("request_retries", 3))
 
-    try:
-        if provider == "openai":
-            api_key = os.getenv("OPENAI_API_KEY", "").strip()
-            if not api_key:
-                logger.error(
-                    "Thiếu biến môi trường OPENAI_API_KEY. "
-                    "Hãy thiết lập trong file .env (local) hoặc GitHub Secrets."
-                )
-                return 1
-            base_url = str(llm_cfg.get("base_url") or os.getenv("OPENAI_BASE_URL", "")).strip()
-            selected = select_and_summarize_with_openai(
-                llm_candidates,
-                api_key=api_key,
-                model_name=str(llm_cfg.get("model", "gpt-4o-mini")),
-                max_papers=max_papers,
-                temperature=temperature,
-                include_keywords=include_keywords,
-                categories=categories,
-                base_url=base_url,
-                retries=retries,
-            )
-        elif provider == "gemini":
-            api_key = os.getenv("GEMINI_API_KEY", "").strip()
-            if not api_key:
-                logger.error(
-                    "Thiếu biến môi trường GEMINI_API_KEY. "
-                    "Hãy thiết lập trong file .env (local) hoặc GitHub Secrets."
-                )
-                return 1
-            selected = select_and_summarize_with_gemini(
-                llm_candidates,
-                api_key=api_key,
-                model_name=str(llm_cfg.get("model", "gemini-2.5-flash")),
-                max_papers=max_papers,
-                temperature=temperature,
-                include_keywords=include_keywords,
-                categories=categories,
-                retries=retries,
-            )
-        else:
+    if provider == "openai":
+        api_key = os.getenv("OPENAI_API_KEY", "").strip()
+        if not api_key:
             logger.error(
-                "Giá trị llm.provider=%r không được hỗ trợ. Hãy chọn 'openai' hoặc 'gemini'.",
-                provider,
+                "Thiếu biến môi trường OPENAI_API_KEY. "
+                "Hãy thiết lập trong file .env (local) hoặc GitHub Secrets."
             )
             return 1
+        model_name = str(llm_cfg.get("model", "gpt-4o-mini"))
+        base_url = str(llm_cfg.get("base_url") or os.getenv("OPENAI_BASE_URL", "")).strip()
+    elif provider == "gemini":
+        api_key = os.getenv("GEMINI_API_KEY", "").strip()
+        if not api_key:
+            logger.error(
+                "Thiếu biến môi trường GEMINI_API_KEY. "
+                "Hãy thiết lập trong file .env (local) hoặc GitHub Secrets."
+            )
+            return 1
+        model_name = str(llm_cfg.get("model", "gemini-2.5-flash"))
+        base_url = ""
+    else:
+        logger.error(
+            "Giá trị llm.provider=%r không được hỗ trợ. Hãy chọn 'openai' hoặc 'gemini'.",
+            provider,
+        )
+        return 1
+
+    try:
+        selected = select_and_summarize_papers(
+            llm_candidates,
+            provider=provider,
+            api_key=api_key,
+            model_name=model_name,
+            max_papers=max_papers,
+            summary_batch_size=summary_batch_size,
+            temperature=temperature,
+            include_keywords=include_keywords,
+            categories=categories,
+            base_url=base_url,
+            retries=retries,
+        )
     except Exception as exc:  # noqa: BLE001
         logger.error("Lỗi khi gọi LLM API (%s): %s", provider, exc)
         return 1

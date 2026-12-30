@@ -721,12 +721,14 @@ def select_and_summarize_with_openai(
         return []
 
     prompt = build_llm_prompt(candidates, max_papers, include_keywords, categories)
-    client_kwargs: dict[str, Any] = {"api_key": api_key, "timeout": 120.0}
-    if base_url.strip():
-        client_kwargs["base_url"] = base_url.strip()
-    client = OpenAI(**client_kwargs)
+    resolved_base_url = base_url.strip() or "https://api.openai.com/v1"
+    client = OpenAI(
+        api_key=api_key.strip(),
+        base_url=resolved_base_url,
+        timeout=120.0,
+    )
 
-    endpoint_note = f" via {base_url.strip()}" if base_url.strip() else ""
+    endpoint_note = f" via {resolved_base_url}" if base_url.strip() else ""
     logger.info(
         "Đang gửi %d ứng viên sang OpenAI (%s%s, chọn tối đa %d bài)...",
         len(candidates),
@@ -817,17 +819,26 @@ def select_and_summarize_with_openai(
                 continue
             if attempt < retries:
                 wait = 3.0 * attempt
+                cause_note = f" (nguyên nhân: {exc.__cause__})" if exc.__cause__ else ""
                 logger.warning(
-                    "Lỗi gọi OpenAI (lần %d/%d): %s. Thử lại sau %.1fs...",
+                    "Lỗi gọi OpenAI (lần %d/%d): %s%s. Thử lại sau %.1fs...",
                     attempt,
                     retries,
                     exc,
+                    cause_note,
                     wait,
                 )
                 time.sleep(wait)
 
     if parsed_result is None:
-        raise RuntimeError(f"Gọi OpenAI API thất bại sau {retries} lần thử: {last_exc}")
+        cause_note = (
+            f" ({last_exc.__cause__})"
+            if last_exc is not None and last_exc.__cause__
+            else ""
+        )
+        raise RuntimeError(
+            f"Gọi OpenAI API thất bại sau {retries} lần thử: {last_exc}{cause_note}"
+        )
 
     validated = validate_llm_selection(parsed_result, candidates, max_papers)
     logger.info("OpenAI đã chọn và tóm tắt thành công %d bài báo.", len(validated))

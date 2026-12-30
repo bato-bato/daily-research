@@ -32,10 +32,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: "pip"
@@ -51,6 +51,9 @@ jobs:
           INPUT_DRY_RUN: ${{ inputs.dry_run }}
           INPUT_LOOKBACK_HOURS: ${{ inputs.lookback_hours }}
         run: |
+          if [ -z "$OPENAI_BASE_URL" ]; then
+            unset OPENAI_BASE_URL
+          fi
           ARGS=()
           if [ "$INPUT_DRY_RUN" = "true" ]; then
             ARGS+=("--dry-run")

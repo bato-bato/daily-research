@@ -7,162 +7,230 @@ Bản tin nghiên cứu khoa học tự động cập nhật mỗi sáng — gi�
 ## Bản tin mới nhất
 
 <!-- LATEST_DIGEST_START -->
-> **Cập nhật:** 2026-12-30 17:26 (UTC+7) | **Nguồn:** arXiv + HF Daily | **Đã quét:** 1024 bài (1024 bài mới) | **Qua Lớp 1:** 109 ứng viên | **Chọn lọc:** 5 bài | 📂 [Xem file lưu trữ](archive/2026-12/2026-12-30.md)
+> **Cập nhật:** 2026-12-31 14:26 (UTC+7) | **Nguồn:** arXiv + HF Daily | **Đã quét:** 1024 bài (968 bài mới) | **Qua Lớp 1:** 57 ứng viên | **Chọn lọc:** 20 bài | 📂 [Xem file lưu trữ](archive/2026-12/2026-12-31.md)
 
 ---
 
-### 1. [PodeRUA: Pointing and Coding Turn Small VLMs into Robot-Use Agents](https://arxiv.org/abs/2612.45377)
-`HF Daily` · 📅 2026-12-27 · 🔥 HF: 4 upvotes · 🌐 [Project](https://chongyu-fan.netlify.app/posts/poderua/) · 📄 [PDF](https://arxiv.org/pdf/2612.45377)
+### 1. [MapNavBench: Diagnosing Navigation with Vision-Language Models under Map-to-World Gaps](https://arxiv.org/abs/2612.45578)
+`HF Daily` · 📅 2026-12-27 · 🔥 HF: 2 upvotes · 💻 [Code](https://github.com/muxin-zhou/MapNavBench) · 🌐 [Project](https://muxin-zhou.github.io/MapNavBench/) · 📄 [PDF](https://arxiv.org/pdf/2612.45578)
 
-- **Bài toán:** Cần phát triển các tác nhân robot có khả năng thao tác lâu dài thông qua lý luận ngôn ngữ-visual cao cấp và điều khiển thấp cấp.
-- **Ý tưởng cốt lõi:** PodeRUA là một tác nhân robot sử dụng mô hình ngôn ngữ-visual (VLM) nhỏ gọn, không cần các bộ phát hiện bên ngoài, và thực hiện hành động bằng cách viết mã Python để dự đoán vị trí 2D và độ lệch 3D.
-- **Điểm nổi bật:** PodeRUA-2B đạt tỷ lệ thành công 90.2% trên LIBERO và 84.4% trên ba nhiệm vụ thực tế với cánh tay Franka, vượt trội hơn so với các chính sách end-to-end khác.
-
----
-
-### 2. [PointmapVLA: Scaling Robot Learning with Robot-Centric Pointmaps](https://arxiv.org/abs/2612.43639)
-`cs.RO` `cs.CV` `cs.LG` · 📅 2026-12-27 · 🔥 HF: 1 upvotes · 💻 [Code](https://github.com/DAVIAN-Robotics/PointmapVLA) · 🌐 [Project](https://godnpeter.github.io/PointmapVLA-projectpage/) · 📄 [PDF](https://arxiv.org/pdf/2612.43639)
-
-- **Bài toán:** Mô hình ngôn ngữ-visual hành động (VLA) gặp khó khăn trong việc thao tác chính xác do thiếu thông tin hình học 3D từ quan sát hình ảnh.
-- **Ý tưởng cốt lõi:** PointmapVLA là mô hình VLA đầu tiên được tiền huấn luyện với bản đồ điểm trung tâm robot, cho phép hiểu không gian 3D và điều khiển robot đồng thời.
-- **Điểm nổi bật:** PointmapVLA đạt 99.0% trên LIBERO và vượt qua các mô hình VLA và WAM hiện tại trong các tác vụ thực tế.
+- **Bài toán:** Làm thế nào để một robot có thể điều hướng trong Disneyland chỉ với bản đồ của khách tham quan?
+- **Ý tưởng cốt lõi:** Bài báo giới thiệu MapNavBench, một benchmark đo lường khoảng cách giữa bản đồ và thế giới thực thông qua hai thang đo: Map Ladder và World Ladder.
+- **Điểm nổi bật:** Kết quả cho thấy tỷ lệ thành công giảm từ 90% xuống 52% khi sử dụng bản đồ không chính xác, nhưng có thể trở lại 98% khi biết vị trí trên bản đồ.
 
 ---
 
-### 3. [Code2Pref: Visual Code as an Interface for Constructing Multimodal Preference](https://arxiv.org/abs/2612.45136)
-`cs.CV` · 📅 2026-12-28 · 🔥 HF: 20 upvotes · 🌐 [Project](https://tyxiong23.github.io/code2pref/) · 📄 [PDF](https://arxiv.org/pdf/2612.45136)
+### 2. [InMem: Your VLM Already Knows What to Remember in Streaming Video](https://arxiv.org/abs/2612.28931)
+`HF Daily` · 📅 2026-12-18 · 🔥 HF: 6 upvotes · 🌐 [Project](https://inmem.pages.dev) · 📄 [PDF](https://arxiv.org/pdf/2612.28931)
 
-- **Bài toán:** Mô hình phần thưởng cho các mô hình sinh hình ảnh cần dữ liệu ưu tiên chính xác để đánh giá và điều chỉnh hiệu suất.
-- **Ý tưởng cốt lõi:** Code2Pref sử dụng mã hình ảnh như một giao diện để xây dựng dữ liệu ưu tiên đa phương thức, cải thiện độ chính xác của các mô hình VLM trong việc đánh giá hình ảnh.
-- **Điểm nổi bật:** Code2Pref cải thiện độ chính xác tổng thể của hai mô hình VLM trên năm bộ dữ liệu ưu tiên, vượt qua các mô hình phần thưởng sinh ra từ dữ liệu ưu tiên của con người.
-
----
-
-### 4. [GRAM: Geometric Relational Action Model for Robotic Manipulation](https://arxiv.org/abs/2612.40603)
-`HF Daily` · 📅 2026-12-23 · 🔥 HF: 6 upvotes · 💻 [Code](https://github.com/zhongyingji/gram) · 🌐 [Project](https://xpeng-robotics.github.io/gram/) · 📄 [PDF](https://arxiv.org/pdf/2612.40603)
-
-- **Bài toán:** Các mô hình ngôn ngữ-visual hành động hiện tại gặp khó khăn trong việc tổng quát không gian hình học và có thể học các lối tắt không mong muốn.
-- **Ý tưởng cốt lõi:** GRAM là mô hình tích hợp nhận thức hình học, mô hình quan hệ và tạo đề xuất hành động, giúp cải thiện khả năng tổng quát không gian của các chính sách điều khiển robot.
-- **Điểm nổi bật:** GRAM đạt hiệu suất hàng đầu trên các bộ dữ liệu RoboCasa và RoboCasa-Geom, chứng minh khả năng trong các tác vụ thao tác thực tế.
+- **Bài toán:** Làm thế nào để duy trì lịch sử hình ảnh trong video streaming trước khi có các truy vấn tương lai?
+- **Ý tưởng cốt lõi:** InMem là một framework sử dụng mô hình trả lời đã được đóng băng để tổ chức lịch sử và hướng dẫn lựa chọn bằng cách phát hiện các chuyển tiếp sự kiện trong trạng thái ẩn của bộ giải mã.
+- **Điểm nổi bật:** InMem đạt độ chính xác cao nhất trong các benchmark video streaming, vượt qua các mô hình bộ nhớ không cần đào tạo khác.
 
 ---
 
-### 5. [Seen but Not Acted Upon: Vision-Language Models Compute Compositional Risk Yet Rarely Act on It](https://arxiv.org/abs/2612.46242)
-`cs.LG` · 📅 2026-12-29 · 📄 [PDF](https://arxiv.org/pdf/2612.46242)
+### 3. [VTETree: Mitigating Tool Unawareness of VLM-Based Agents via Visual-Centric Tool-Evidence Tree](https://arxiv.org/abs/2612.47801)
+`cs.AI` · 📅 2026-12-30 · 💻 [Code](https://github.com/ran1812/VTETree) · 📄 [PDF](https://arxiv.org/pdf/2612.47801)
 
-- **Bài toán:** Việc lựa chọn các góc nhìn trong việc định vị 3D không chính xác có thể làm giảm độ chính xác của mô hình ngôn ngữ-visual trong các tác vụ định vị.
-- **Ý tưởng cốt lõi:** DuoFrame là phương pháp hai nhánh kết hợp điều khiển độc lập với mô hình VLA, giúp cải thiện khả năng định vị không gian dưới các điều kiện hình ảnh thay đổi.
-- **Điểm nổi bật:** DuoFrame cải thiện tỷ lệ thành công lên đến 42.24 điểm phần trăm so với các chính sách cơ bản và đạt được thành công cao hơn trong các tác vụ thực tế.
+- **Bài toán:** Làm thế nào để cải thiện độ tin cậy của các tác nhân VLM khi sử dụng công cụ hình ảnh?
+- **Ý tưởng cốt lõi:** VTETree là một framework không cần đào tạo, sử dụng cấu trúc cây để tổ chức chứng cứ hình ảnh từ công cụ, giúp cải thiện độ tin cậy trong việc gọi công cụ.
+- **Điểm nổi bật:** VTETree vượt trội hơn các tác nhân hình ảnh tuần tự và hiệu quả ngay cả với các mô hình VLM quy mô 7B.
+
+---
+
+### 4. [SkyCUA: Towards Real-Time Computer-Use Agents](https://arxiv.org/abs/2612.48821)
+`HF Daily` · 📅 2026-12-29 · 🔥 HF: 4 upvotes · 💻 [Code](https://github.com/Accio-org/SkyCUA) · 🌐 [Project](https://accio-org.github.io/SkyCUA) · 📄 [PDF](https://arxiv.org/pdf/2612.48821)
+
+- **Bài toán:** Làm thế nào để giảm độ trễ trong việc thực hiện hành động của các tác nhân sử dụng máy tính?
+- **Ý tưởng cốt lõi:** SkyCUA là một framework hai tốc độ, học dự đoán hành động trực tiếp trong khi vẫn duy trì lý luận rõ ràng trên một backbone đã đóng băng.
+- **Điểm nổi bật:** SkyCUA giảm thời gian phản hồi trong các tác vụ phản ứng và trong các trò chơi thời gian thực, vượt qua lý luận gốc trong hầu hết các benchmark nhiều bước.
+
+---
+
+### 5. [Game as Environment: Advancing Spatial Reasoning in VLMs with a 3D Open-World Game](https://arxiv.org/abs/2612.47971)
+`cs.CV` · 📅 2026-12-30 · 📄 [PDF](https://arxiv.org/pdf/2612.47971)
+
+- **Bài toán:** Làm thế nào để cải thiện khả năng suy luận không gian trong các mô hình VLM với dữ liệu 3D?
+- **Ý tưởng cốt lõi:** Game as Environment sử dụng trò chơi thế giới mở 3D để kiểm tra khả năng suy luận không gian của các mô hình VLM, cung cấp dữ liệu hình học chính xác và có thể mở rộng.
+- **Điểm nổi bật:** Dữ liệu từ trò chơi nâng cao độ chính xác của các mô hình VLM lên đến 15.5 điểm phần trăm mà không có sự suy giảm.
+
+---
+
+### 6. [PreMo: Decoding Motion Trajectory from Frozen Vision Language Models for Robot Manipulation](https://arxiv.org/abs/2612.47921)
+`cs.RO` `cs.AI` `cs.LG` · 📅 2026-12-30 · 📄 [PDF](https://arxiv.org/pdf/2612.47921)
+
+- **Bài toán:** Làm thế nào để cải thiện điều khiển robot bằng các mô hình VLM mà không cần tạo lệnh văn bản chậm?
+- **Ý tưởng cốt lõi:** PreMo cho thấy rằng các trạng thái ẩn của VLM đã mã hóa quỹ đạo cánh tay mong muốn, cho phép đọc quỹ đạo này một cách hiệu quả.
+- **Điểm nổi bật:** PreMo cải thiện tỷ lệ thành công lên 8.8 điểm phần trăm so với tác nhân tạo văn bản và giảm thời gian thành công xuống 54%.
+
+---
+
+### 7. [SLALOM: Streaming Localization And Long-term Object Mapping from Video](https://arxiv.org/abs/2612.42257)
+`HF Daily` · 📅 2026-12-24 · 🔥 HF: 2 upvotes · 🌐 [Project](https://fischer-tom.github.io/projects/slalom/) · 📄 [PDF](https://arxiv.org/pdf/2612.42257)
+
+- **Bài toán:** Làm thế nào để xây dựng bản đồ đối tượng bền vững từ video mà không cần thông tin camera chính xác?
+- **Ý tưởng cốt lõi:** SLALOM là một hệ thống RGB-only cho việc định vị camera và lập bản đồ đối tượng bền vững, sử dụng transformer đa quan điểm để dự đoán các tư thế camera và hình khối 3D.
+- **Điểm nổi bật:** SLALOM đạt được độ chính xác cao hơn so với các phương pháp khác trong việc lập bản đồ đối tượng và định vị camera.
+
+---
+
+### 8. [Roadside-Aided Drift Correction for Streaming Visual Reconstruction](https://arxiv.org/abs/2612.48154)
+`cs.CV` · 📅 2026-12-30 · 💻 [Code](https://github.com/DarrenWong/rsi_recon) · 📄 [PDF](https://arxiv.org/pdf/2612.48154)
+
+- **Bài toán:** Làm thế nào để sửa lỗi trôi bản đồ trong tái cấu trúc 3D streaming từ video gắn trên xe?
+- **Ý tưởng cốt lõi:** Bài báo nghiên cứu việc sử dụng cảm biến LiDAR bên đường để sửa lỗi trôi bản đồ bằng cách kết hợp các điểm neo vị trí từ LiDAR với các bản sửa đổi GNSS.
+- **Điểm nổi bật:** Phương pháp này giảm RMSE 3D của tái cấu trúc streaming từ 119.15 m xuống 8.18 m trong các khu vực đô thị dày đặc.
+
+---
+
+### 9. [VGGSaT: Learning Pose and Geometry in Orbit](https://arxiv.org/abs/2612.48477)
+`cs.CV` · 📅 2026-12-30 · 📄 [PDF](https://arxiv.org/pdf/2612.48477)
+
+- **Bài toán:** Làm thế nào để cải thiện việc tái cấu trúc hình dạng và tư thế của tàu vũ trụ trong quỹ đạo?
+- **Ý tưởng cốt lõi:** VGGSaT sử dụng các token cảnh có nhận thức về tiền cảnh để hướng dẫn việc ước lượng tư thế và tái cấu trúc hình học trong các mô hình 3D quy mô lớn.
+- **Điểm nổi bật:** VGGSaT đạt được hiệu suất tốt nhất trong việc ước lượng tư thế và tái cấu trúc 3D, với khả năng tổng quát mạnh mẽ cho các mục tiêu chưa thấy.
+
+---
+
+### 10. [PHOIR: Point-Based Hand-Object Interaction Reconstruction in World Space from Egocentric Videos](https://arxiv.org/abs/2612.48124)
+`cs.CV` · 📅 2026-12-30 · 📄 [PDF](https://arxiv.org/pdf/2612.48124)
+
+- **Bài toán:** Làm thế nào để tái cấu trúc tương tác giữa tay và đối tượng từ video egocentric?
+- **Ý tưởng cốt lõi:** PHOIR sử dụng một mô hình transformer để dự đoán các điểm mốc tay và hoàn thiện các điểm đối tượng thành các đám mây điểm nhất quán về mặt hình thái.
+- **Điểm nổi bật:** PHOIR nhanh hơn nhiều so với các phương pháp tối ưu hóa nặng và đạt độ chính xác zero-shot vượt trội trên các benchmark ARCTIC và HO-Cap.
+
+---
+
+### 11. [ReconViaGen-Agent: Enhancing Open-Weight VLMs for Editable Scene Reconstruction](https://arxiv.org/abs/2612.48539)
+`cs.CV` · 📅 2026-12-30 · 📄 [PDF](https://arxiv.org/pdf/2612.48539)
+
+- **Bài toán:** Mô hình VLM mở vẫn chưa đạt được độ chính xác hình học như các mô hình đóng, gây khó khăn trong việc tái tạo cảnh nội thất.
+- **Ý tưởng cốt lõi:** ReconViaGen-Agent là một khung cải thiện khả năng tái tạo cảnh của VLM mở mà không thay đổi trọng số của chúng, sử dụng ReconSceneNet để học cách đặt đối tượng chính xác trong các cảnh thực.
+- **Điểm nổi bật:** ReconViaGen-Agent cải thiện chất lượng hình ảnh và độ chính xác chiều sâu trên các phòng ScanNet++, đạt được độ chính xác bề mặt tốt nhất trên SCANnotate++ và ADT Static.
+
+---
+
+### 12. [PAMPA: Photos And Multilingual Polygon Annotations](https://arxiv.org/abs/2612.48898)
+`cs.CV` `cs.CL` · 📅 2026-12-30 · 🔥 HF Daily · 💻 [Code](https://github.com/NoeFlandre/PAMPA) · 🌐 [Project](https://noeflandre.github.io/PAMPA/) · 📄 [PDF](https://arxiv.org/pdf/2612.48898)
+
+- **Bài toán:** Các tập dữ liệu văn bản địa lý hiện có cho mô hình VLM trong lĩnh vực cảm biến từ xa còn hạn chế về từ vựng và phạm vi địa lý.
+- **Ý tưởng cốt lõi:** PAMPA là một bộ dữ liệu mở, đa ngôn ngữ với 118 triệu văn bản địa lý mô tả bề mặt Trái Đất, bao gồm các câu văn và hình ảnh được gán nhãn đa dạng.
+- **Điểm nổi bật:** PAMPA cho thấy văn bản có liên quan đến sử dụng đất mang lại tín hiệu mạnh mẽ hơn và cải thiện khả năng dự đoán các lớp sinh cảnh EUNIS và ESA WorldCover so với các phương pháp cơ bản.
+
+---
+
+### 13. [SpatialStream: Internal Structure-Guided Adaptive Spatial Injection for Vision-Language Models](https://arxiv.org/abs/2612.47836)
+`cs.CV` `cs.AI` · 📅 2026-12-30 · 📄 [PDF](https://arxiv.org/pdf/2612.47836)
+
+- **Bài toán:** Mô hình VLM hiện tại gặp khó khăn trong việc xử lý lý thuyết không gian do thiếu các con đường nội bộ ổn định cho việc xử lý không gian.
+- **Ý tưởng cốt lõi:** SpatialStream là một khung tiêm không gian thích ứng có hướng dẫn cấu trúc nội bộ, giúp cải thiện khả năng lý thuyết không gian của VLM bằng cách tiêm các đại diện hình học vào các khu vực thiếu hụt không gian.
+- **Điểm nổi bật:** SpatialStream cải thiện đáng kể khả năng lý thuyết không gian của VLM trong khi vẫn duy trì hiệu suất đa phương thức tổng thể.
+
+---
+
+### 14. [ChemScientistBench: can AI agents work as computational chemists?](https://arxiv.org/abs/2612.48285)
+`cs.AI` · 📅 2026-12-30 · 💻 [Code](https://github.com/lfy-123/ChemScientistBench) · 📄 [PDF](https://arxiv.org/pdf/2612.48285)
+
+- **Bài toán:** Các tác nhân AI cần khả năng nghiên cứu độc lập và đưa ra kết luận đáng tin cậy mà không có kế hoạch nghiên cứu cụ thể.
+- **Ý tưởng cốt lõi:** ChemScientistBench là một bộ tiêu chuẩn đánh giá khả năng nghiên cứu độc lập của các tác nhân AI trong hóa học tính toán, với 40 câu hỏi mở từ tài liệu.
+- **Điểm nổi bật:** Các tác nhân hóa học đạt điểm trung bình từ 13.54 đến 64.67 trên 100, cho thấy sự khác biệt giữa việc thực hiện tính toán khoa học và nghiên cứu độc lập.
+
+---
+
+### 15. [Automating Planning Research with AI Agents](https://arxiv.org/abs/2612.48240)
+`cs.AI` · 📅 2026-12-30 · 📄 [PDF](https://arxiv.org/pdf/2612.48240)
+
+- **Bài toán:** Việc lập kế hoạch tự động hiện tại chủ yếu dựa vào các mô hình ngôn ngữ lớn mà không tận dụng được khả năng của các tác nhân AI trong nghiên cứu và kỹ thuật.
+- **Ý tưởng cốt lõi:** Bài viết trình bày ba nghiên cứu trường hợp cho thấy các tác nhân AI có thể tự động hóa chu trình nghiên cứu và kỹ thuật, xây dựng và xác minh các kế hoạch hoàn chỉnh từ đầu.
+- **Điểm nổi bật:** Tất cả ba dự án đều thành công, vượt qua các kế hoạch đã công bố mạnh nhất trong lĩnh vực của chúng và đạt được kết quả tốt trên gần 9000 nhiệm vụ benchmark.
+
+---
+
+### 16. [Asking or Confirming? How People and Simulated Users Answer AI Agents' Clarifying Questions](https://arxiv.org/abs/2612.49042)
+`cs.CL` `cs.AI` `cs.HC` `cs.SE` · 📅 2026-12-30 · 💻 [Code](https://github.com/ZihanChen1995/asking-or-confirming) · 📄 [PDF](https://arxiv.org/pdf/2612.49042)
+
+- **Bài toán:** Các tác nhân AI thường gặp khó khăn trong việc đặt câu hỏi làm rõ khi yêu cầu không rõ ràng, dẫn đến sự không nhất quán trong phản hồi.
+- **Ý tưởng cốt lõi:** Nghiên cứu phân tích cách mà người dùng và các mô phỏng người dùng trả lời các câu hỏi làm rõ từ các tác nhân AI, cho thấy sự thiên lệch trong việc chọn lựa câu trả lời.
+- **Điểm nổi bật:** Kết quả cho thấy người dùng thường không chọn lựa câu trả lời đầu tiên mà tác nhân đưa ra, và các mô phỏng người dùng có xu hướng không rời khỏi menu lựa chọn.
+
+---
+
+### 17. [RestoreJev: Learning Agentic Image Restoration with System One Decisions](https://arxiv.org/abs/2612.49100)
+`cs.CV` · 📅 2026-12-30 · 💻 [Code](https://github.com/W2GenAI-Lab/RestoreJev) · 📄 [PDF](https://arxiv.org/pdf/2612.49100)
+
+- **Bài toán:** Chất lượng phục hồi hình ảnh trong thực tế bị ảnh hưởng bởi thứ tự thực hiện các thao tác phục hồi.
+- **Ý tưởng cốt lõi:** RestoreJev tái cấu trúc phục hồi hình ảnh như một quyết định tuần tự dưới mô hình Hệ thống Một của Jev, dự đoán phân phối xác suất cho các công cụ phục hồi.
+- **Điểm nổi bật:** RestoreJev đạt được điểm LPIPS thấp nhất trong chế độ cân bằng và tốc độ xử lý nhanh hơn khoảng 60 lần so với 4KAgent.
+
+---
+
+### 18. [PAGE: Progress-Aware Reinforcement Learning with Hierarchical Advantage for Long-Horizon GUI Agents](https://arxiv.org/abs/2612.48089)
+`cs.LG` · 📅 2026-12-30 · 📄 [PDF](https://arxiv.org/pdf/2612.48089)
+
+- **Bài toán:** Các mô hình VLM lớn gặp khó khăn trong việc thực hiện các tác vụ GUI dài hạn do chi phí suy diễn cao.
+- **Ý tưởng cốt lõi:** PAGE là một phương pháp huấn luyện RL mới, xây dựng trên việc tạo ra phần thưởng tiến trình tự động và tính toán lợi thế phân cấp để cải thiện hiệu suất của các mô hình VLM nhỏ.
+- **Điểm nổi bật:** PAGE đạt được tỷ lệ thành công trung bình 79.3% với SVLM 8B, vượt qua các phương pháp cơ bản và đạt hiệu suất cạnh tranh với các mô hình VLM đóng.
+
+---
+
+### 19. [Vibe Trading: Natural-Language Strategy Generation with Deterministic Execution Guardrails](https://arxiv.org/abs/2612.48039)
+`cs.AI` · 📅 2026-12-30 · 💻 [Code](https://github.com/openGildata/Vibe-Trading-GAOS) · 📄 [PDF](https://arxiv.org/pdf/2612.48039)
+
+- **Bài toán:** Sự không chắc chắn do các mô hình ngôn ngữ lớn gây ra trong việc phát triển chiến lược giao dịch có thể tạo ra rủi ro cho các nhà đầu tư.
+- **Ý tưởng cốt lõi:** Vibe-Trading GAOS là kiến trúc hai động cơ tách biệt lý luận xác suất khỏi tính toán tài chính xác định, đảm bảo tính chính xác trong việc phát triển chiến lược giao dịch.
+- **Điểm nổi bật:** Kết quả thử nghiệm cho thấy tất cả chín thử nghiệm đầu cuối đều tạo ra đầu ra nghiên cứu, với bảy thử nghiệm đáp ứng các tiêu chí đã được đánh giá.
+
+---
+
+### 20. [Reflex-RUA: Fast and Cost-Effective Robot Use Agents via Co-Evolved Wrappers and Mixture-of-Policies](https://arxiv.org/abs/2612.47935)
+`cs.RO` `cs.CV` · 📅 2026-12-30 · 📄 [PDF](https://arxiv.org/pdf/2612.47935)
+
+- **Bài toán:** Việc sử dụng các tác nhân điều khiển robot gặp khó khăn do chi phí và thời gian gọi mô hình VLM lớn tại mỗi bước điều khiển.
+- **Ý tưởng cốt lõi:** Reflex-RUA là một RUA hiệu quả, sử dụng hỗn hợp chính sách nhanh-chậm để điều hướng các thao tác hàng ngày và chuyển sang nhánh VLM chậm hơn khi cần thiết.
+- **Điểm nổi bật:** Reflex-RUA-Turbo đạt tỷ lệ thành công 80.1% và giảm chi phí API tới 86.9% so với RoboProbe.
 
 ---
 
 <details>
-<summary>Danh sách toàn bộ các bài ứng viên khác qua Lớp 1 (104 bài)</summary>
+<summary>Danh sách toàn bộ các bài ứng viên khác qua Lớp 1 (37 bài)</summary>
 
-- [Hidden in the Picture: Can Agents Secretly Communicate Through Images?](https://arxiv.org/abs/2612.46990) (`cs.AI`) · 🔥 HF: 2 · 💻 [Code](https://github.com/saxenarohit/hidden-in-the-picture) · 🏷️ vision-language, VLM
-- [Decision Assistants](https://arxiv.org/abs/2612.37771) (`HF Daily`) · 🔥 HF: 10 · 💻 [Code](https://github.com/shash42/decision-assistants) · 🏷️ AI agent
-- [Lightning Vision: A Roadmap to the Accuracy-Efficiency Frontier of Reasoning Vision-Language Models through On-Policy Distillation](https://arxiv.org/abs/2612.46155) (`cs.CV`, `cs.AI`) · 💻 [Code](https://github.com/jet-ai-projects/Lightning-Vision) · 🏷️ vision-language, VLM
-- [Easier to Read, Easier to Draw: Selectively Shaping Generative Latent Space with Vision-Language Supervision](https://arxiv.org/abs/2612.44530) (`cs.CV`) · 💻 [Code](https://github.com/zai-org/LIVA) · 🏷️ vision-language, VLM
-- [Robota-PD: Compressing Reasoning and Accelerating Training in Robot-Use Agents via Privileged Distillation](https://arxiv.org/abs/2612.46308) (`HF Daily`) · 🔥 HF: 2 · 🏷️ vision-language, VLM
-- [Bounded Visual-Token Memory for Streaming VLMs: Structural Priors, Granularity, and Readout Dilution](https://arxiv.org/abs/2612.47016) (`cs.CV`, `cs.AI`) · 🏷️ vision-language, VLM
-- [TopoBound: From Pixel Proximity to Path Topology for Vision-Language Reasoning on Dense Maps](https://arxiv.org/abs/2612.46826) (`cs.AI`) · 🏷️ vision-language, VLM
-- [Idle-Frame Removal Can Erase Gripper Events: A Data-Export Pitfall in Vision-Language-Action Fine-Tuning](https://arxiv.org/abs/2612.46019) (`cs.RO`, `cs.LG`) · 💻 [Code](https://github.com/Xinleilijonathan/gripper-cut-audit) · 🏷️ vision-language
-- [Safety Doesn't Translate: Cross-Lingual Safety Degradation in VLM-Controlled Robots](https://arxiv.org/abs/2612.44887) (`cs.CL`, `cs.AI`, `cs.RO`) · 🏷️ vision-language, VLM
-- [DASH: A Dual-Path Harness for Zero-Shot 3D Grounding with Small VLMs](https://arxiv.org/abs/2612.44838) (`cs.CV`) · 🏷️ vision-language, VLM
-- [Help or Hinder? View Preselection in VLM-Based Zero-Shot 3D Grounding](https://arxiv.org/abs/2612.44750) (`cs.CV`) · 🏷️ vision-language, VLM
-- [AeroEVA: Unified World Modeling and VLM Policy Learning for Embodied Aerial Search](https://arxiv.org/abs/2612.44292) (`cs.CV`, `cs.LG`, `cs.RO`) · 🏷️ vision-language, VLM
-- [When Visual Facts Do Not Compose: Diagnosing and Repairing Evidence Use in Vision-Language Models](https://arxiv.org/abs/2612.43573) (`cs.CV`) · 🏷️ vision-language, VLM
-- [Can Frozen Vision-Language Models Improve Their Own Image Quality Rankings?](https://arxiv.org/abs/2612.43536) (`cs.CV`) · 💻 [Code](https://github.com/xiangjieSui/SC2-IQA) · 🏷️ vision-language
-- [Human-Centered Reinforcement Learning](https://arxiv.org/abs/2612.43363) (`cs.LG`, `cs.AI`, `cs.HC`) · 🔥 HF: 4 · 🏷️ AI agent
-- [When and How to Apply Visual Instructions for Vision-Language-Action Models](https://arxiv.org/abs/2612.46896) (`cs.RO`, `cs.LG`) · 🏷️ vision-language
-- [Keep What You Know, Fix As You Go: Evolving Vision-Language-Action Models Beyond Demonstrations](https://arxiv.org/abs/2612.46774) (`cs.RO`, `cs.AI`, `cs.LG`) · 🏷️ vision-language
-- [DuoFrame: Steering Vision-Language-Action Models Towards Robust Spatial Grounding](https://arxiv.org/abs/2612.46521) (`cs.RO`, `cs.CV`) · 🏷️ vision-language
-- [When the Gate Does Not Gate: Bounded Memory Injection with Normalized Direction for Vision-Language-Action Models](https://arxiv.org/abs/2612.46477) (`cs.AI`) · 🏷️ vision-language
-- [AlterVLA: A Vision-Language-Action Model with Latent Temporal Change Prediction for Autonomous Driving](https://arxiv.org/abs/2612.46243) (`cs.AI`) · 🏷️ vision-language
-- [Separating Look-Alike Places and Aligning Revisits in Feed-Forward 3D Reconstruction](https://arxiv.org/abs/2612.46116) (`cs.CV`) · 🏷️ 3D reconstruction
-- [REVEAL: Vision-Language Models Encode More Graph Information Than Their Answers Suggest](https://arxiv.org/abs/2612.46100) (`cs.CV`, `cs.LG`) · 🏷️ vision-language
-- [How the storage format of methylation knowledge affects the accuracy and efficiency of AI agents](https://arxiv.org/abs/2612.46034) (`cs.CL`, `cs.AI`, `cs.DB`) · 🏷️ AI agent
-- [Patch2Fly: Aligning Visual Tokens with Action Space for Aerial Vision-Language Navigation](https://arxiv.org/abs/2612.46016) (`cs.CV`, `cs.RO`) · 🏷️ vision-language
-- [Zeta: One Log, Many Consumers -- A Database Family Built for AI Agents](https://arxiv.org/abs/2612.45476) (`cs.DB`, `cs.AI`, `cs.DC`) · 🏷️ AI agent
-- [The Cost of Autonomy for AI Agents with Hidden Errors](https://arxiv.org/abs/2612.45280) (`cs.AI`) · 🏷️ AI agent
-- [Bounded AI Agents for Small Security Teams: An Open-Source Agentic SOC on a Basic SIEM](https://arxiv.org/abs/2612.45199) (`cs.CR`, `cs.AI`) · 💻 [Code](https://github.com/cylab-africa/agentic-soc-fleet) · 🏷️ AI agent
-- [Design of a Sound Static Analyzer with an AI Agent](https://arxiv.org/abs/2612.44039) (`cs.AI`, `cs.LO`, `cs.PL`) · 🏷️ AI agent
-- [Reconfiguring Scientific Work with AI Agents: A Team Case Study](https://arxiv.org/abs/2612.43932) (`cs.HC`, `cs.AI`) · 🏷️ AI agent
-- [Vibe-Attention: A Silicon-Validated 28 nm Attention Chip Designed and Taped Out with AI Agents in Three Days](https://arxiv.org/abs/2612.43926) (`cs.AR`, `cs.AI`) · 💻 [Code](https://github.com/cascode-ai/vibe-attention-rtl) · 🏷️ AI agent
-- [Context Before Aggregation: Spatially Aligned Conditioning for Ultra-High-Resolution Object Detection](https://arxiv.org/abs/2612.43347) (`cs.CV`) · 🏷️ object detection
-- [AgentOS Governance: Approval, Scope, and Kill-Switch Architecture for Autonomous AI Agents in Regulated Finance](https://arxiv.org/abs/2612.43320) (`cs.AI`, `cs.CR`) · 🏷️ AI agent
-- [LAM++: Enhanced LocateAnything via High-Resolution Post-Training and Geometry-Aware Speculative Decoding](https://arxiv.org/abs/2612.46036) (`cs.CV`) · 💻 [Code](https://github.com/PolyU-VCLab/LAMpp) · 🏷️ vision-language, VLM
-- [SIQ2-Long: Evaluating Evidence Retrieval for Long-Horizon Social Reasoning](https://arxiv.org/abs/2612.45089) (`cs.AI`) · 💻 [Code](https://github.com/tomcohen13/siq2long) · 🏷️ vision-language, VLM
-- [A-GRC: Active Geometric Risk Control for GUI Agent Grounding](https://arxiv.org/abs/2612.44889) (`cs.CV`) · 💻 [Code](https://github.com/phare111/A-GRC) · 🏷️ vision-language, VLM
-- [Resilient 3D Object Detection under Beam Sparsity: Structured Scan-Line Supervision and Soft Cross-Modal Gating](https://arxiv.org/abs/2612.46987) (`cs.CV`) · 🏷️ object detection
-- [Advection-Consistent Spatiotemporal Modeling for Event-Based Small Object Detection](https://arxiv.org/abs/2612.46183) (`cs.CV`) · 🏷️ object detection
-- [Cut-Free Piecewise Resampling: Object Integrity, Not Magnification, Governs Budgeted Small-Object Detection](https://arxiv.org/abs/2612.45407) (`cs.CV`, `eess.IV`) · 🏷️ object detection
-- [Real Work Takes Time: Durable Event-Driven Continuation for AI Agents](https://arxiv.org/abs/2612.45175) (`cs.AI`) · 🏷️ AI agent
-- [LiveTrainBench: Evaluating AI Agents as Online Training Supervisors](https://arxiv.org/abs/2612.44999) (`cs.LG`, `cs.AI`) · 🏷️ AI agent
-- [Directing an AI Agent to Verify Deployed C: A Case Study on GNU Gzip in Isabelle/HOL](https://arxiv.org/abs/2612.44904) (`cs.LO`, `cs.AI`, `cs.SE`) · 🏷️ AI agent
-- [Vibe-LCAO-DFT: Fast GPU hybrid DFT for metal-containing devices at thousand-atom scale, written by an AI agent](https://arxiv.org/abs/2612.44744) (`cond-mat.mtrl-sci`, `cs.LG`, `physics.comp-ph`) · 🏷️ AI agent
-- [Grant Once, Revoke Everywhere: Cross-Application AI Agent Authorization via On-Chain Credentials](https://arxiv.org/abs/2612.44375) (`cs.CR`, `cs.AI`, `cs.MA`) · 🏷️ AI agent
-- [QuantitativeFinance-Bench: Benchmarking AI Agents on Real-World Quantitative Finance Tasks](https://arxiv.org/abs/2612.44333) (`cs.AI`, `q-fin.GN`) · 🏷️ AI agent
-- [Science Intelligence Index: Measuring How AI Agents Discover, Test, and Improve Scientific Programs](https://arxiv.org/abs/2612.44011) (`cs.CL`, `cs.AI`) · 🏷️ AI agent
-- [AgentEDA-Bench: Evaluating the Professional Knowledge and Reasoning of AI Agents in Chip Design](https://arxiv.org/abs/2612.44003) (`cs.AI`) · 🏷️ AI agent
-- [MolDiscoveryBench: Can AI Agents Make Drug Discovery Decisions from Real Experimental Data?](https://arxiv.org/abs/2612.43443) (`cs.AI`) · 🏷️ AI agent
-- [Does Visual Feedback Correct the Referent or Refine the Box? Matched Tests of Second-Pass Grounding in Vision-Language Models](https://arxiv.org/abs/2612.43296) (`cs.CV`, `cs.AI`, `cs.CL`) · 🏷️ vision-language
-- [WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations](https://arxiv.org/abs/2612.47164) (`cs.RO`, `cs.AI`) · 🏷️ vision-language, VLM
-- [Grounding Video Understanding in 4D Motion Evidence](https://arxiv.org/abs/2612.47136) (`cs.CV`, `cs.AI`, `cs.CL`) · 🏷️ vision-language, VLM
-- [RoboX: Scaffolding End-to-End Training for Robot Manipulation Agents](https://arxiv.org/abs/2612.46910) (`cs.AI`, `cs.RO`) · 🏷️ vision-language, VLM
-- [A Self-Learning Logical World Model for Hyperspectral Image Analysis: System Design and Initial Results](https://arxiv.org/abs/2612.46500) (`cs.CV`, `cs.AI`, `cs.LG`) · 🏷️ vision-language, VLM
-- [Clarify Before You Edit: Resolving Ambiguity in Intent-Aligned Image Editing](https://arxiv.org/abs/2612.46362) (`cs.CV`, `cs.CL`) · 🏷️ vision-language, VLM
-- [Concentration Beyond Low-Price Opportunities: Evidence and Mitigation of LLM Agent-Induced EV Charging Co-Starting](https://arxiv.org/abs/2612.46279) (`cs.AI`) · 💻 [Code](https://github.com/SYLLABLE604/agent-induces-EV-costarting) · 🏷️ AI agent
-- [Rare or Absent? Label-Shift Correction for Source-Free Domain Adaptation with Possibly Missing Classes](https://arxiv.org/abs/2612.46109) (`cs.CV`, `cs.LG`) · 🏷️ vision-language, VLM
-- [Can Embodied Agents Proactively Take Socially Appropriate Actions?](https://arxiv.org/abs/2612.46056) (`cs.CV`, `cs.RO`) · 🏷️ vision-language, VLM
-- [CanaryIPI: Turning Model Susceptibility into a Defense against Visual Indirect Prompt Injection](https://arxiv.org/abs/2612.46006) (`cs.CR`, `cs.CV`) · 🏷️ vision-language, VLM
-- [Vernier3D: Beyond Human-Centric 3D Segmentation Toward Agent-Centric 3D Metrology](https://arxiv.org/abs/2612.45964) (`cs.CV`) · 🏷️ vision-language, VLM
-- [ReKey: Benchmarking and Learning Agentic Keyframe Reflection for Video Generation](https://arxiv.org/abs/2612.45908) (`cs.CV`, `cs.AI`, `cs.LG`) · 🏷️ vision-language, VLM
-- [Universal-to-Specific: Dynamic Knowledge-Guided Multiple Instance Learning for Few-Shot Whole Slide Image Classification](https://arxiv.org/abs/2612.45802) (`cs.CV`) · 💻 [Code](https://github.com/junjianli106/DyKo) · 🏷️ vision-language
-- [How Much Context Do 3D Object Detectors Need? An Oracle-Based Sensitivity Analysis](https://arxiv.org/abs/2612.45651) (`cs.CV`, `cs.LG`) · 💻 [Code](https://github.com/UFSCar-LaSID/bg_gt_filter) · 🏷️ object detection
-- [OmniRUA: A Unified Model for Real-Time and Full-Duplex Robot-Use Agents](https://arxiv.org/abs/2612.45239) (`cs.RO`, `cs.AI`) · 💻 [Code](https://github.com/boss-server-ops/OmniRUA) · 🏷️ vision-language
-- [S$^2$Ctrl: Speculative Steering for Non-Blocking VLA Control](https://arxiv.org/abs/2612.45130) (`cs.RO`, `cs.CV`) · 🏷️ vision-language, VLM
-- [Pair-IQA: Reference-based Image Quality Assessment via Guided Inspection](https://arxiv.org/abs/2612.44806) (`cs.CV`, `cs.AI`) · 🏷️ vision-language, VLM
-- [Bringing Imagination to Life in Generative Augmented Reality](https://arxiv.org/abs/2612.44688) (`cs.CV`) · 🏷️ vision-language, VLM
-- [Blue-Decide-2B: A Single-Pass Decision Model for Multi-Question Warehouse CCTV Monitoring](https://arxiv.org/abs/2612.44581) (`cs.CV`, `eess.IV`) · 🏷️ vision-language, VLM
-- [SABER: Hierarchical Macro-to-Micro 2D Sprite Animation via Programmatic Block Editing and Palette-Aligned Pixel Refinement](https://arxiv.org/abs/2612.44427) (`cs.CV`, `cs.CL`, `cs.GR`) · 🏷️ vision-language, VLM
-- [Unaligned RGBT UAV-Anti-UAV Tracking: A Benchmark](https://arxiv.org/abs/2612.44408) (`cs.CV`) · 💻 [Code](https://github.com/983632847/Awesome-Multimodal-Object-Tracking) · 🏷️ vision-language
-- [DualCon-VG: Test-Time Reinforcement Learning for Visual Grounding via Dual Consistency](https://arxiv.org/abs/2612.44342) (`cs.CV`) · 🏷️ vision-language, VLM
-- [DesignX: Coding and Generation for Recommendation-Based Visual Design](https://arxiv.org/abs/2612.43775) (`cs.CV`) · 🏷️ vision-language, VLM
-- [Human-Scene Graph: Agentic Body-Aware Spatial Reasoning](https://arxiv.org/abs/2612.43410) (`cs.CV`, `cs.AI`) · 🏷️ vision-language, VLM
-- [DuoRUA: Full-Duplex Human-Robot Interaction While Acting](https://arxiv.org/abs/2612.46803) (`cs.RO`, `cs.AI`, `cs.HC`) · 🏷️ vision-language
-- [RegICL: In-Context Robot Learning with Region-Level Retrieval](https://arxiv.org/abs/2612.46574) (`cs.RO`, `cs.AI`, `cs.CV`) · 🏷️ vision-language
-- [Agentic IoT Benchmarking Through End-to-End Evaluation of Small-Large Model Collaboration](https://arxiv.org/abs/2612.46468) (`cs.AI`) · 🏷️ AI agent
-- [Deixis: Following Counterfactual Robot Instructions through Two Points](https://arxiv.org/abs/2612.46275) (`cs.RO`, `cs.CL`, `cs.CV`) · 🏷️ vision-language
-- [PASAR-3D: Skeleton-Guided Part-Level Reconstruction of Road Furniture from a Single Image](https://arxiv.org/abs/2612.46247) (`cs.CV`) · 🏷️ 3D reconstruction
-- [BAAI REAL: A Unified Evaluation Framework for Physical AI in Real-World Applications](https://arxiv.org/abs/2612.46224) (`cs.RO`, `cs.AI`) · 🏷️ vision-language
-- [Structure-Aware Retrieval of UML Sequence Diagrams via Family-Based Contrastive Fine-Tuning](https://arxiv.org/abs/2612.46216) (`cs.AI`) · 🏷️ vision-language
-- [EduGrade-All: Diagnosing Multimodal LLMs at Knowledge-Point Granularity on Authentic K-12 Student Work](https://arxiv.org/abs/2612.46072) (`cs.CL`, `cs.CV`) · 🏷️ vision-language
-- [Autoregressive Models Represent Multi-Token Numbers as Place-Scaled Helices](https://arxiv.org/abs/2612.45987) (`cs.LG`, `cs.AI`, `cs.CL`) · 🏷️ VLM
-- [Guideline-Grounded Neuro-Symbolic Inference for Explainable Endometrial Cancer Staging](https://arxiv.org/abs/2612.45919) (`cs.AI`) · 🏷️ VLM
-- [Hough Regions for Joining Instance Localization and Segmentation](https://arxiv.org/abs/2612.45615) (`cs.CV`) · 🏷️ object detection
-- [Priority-Aware Cooperative Semantic Communication for Resource-Constrained Edge Networks](https://arxiv.org/abs/2612.45566) (`cs.NI`, `cs.LG`) · 🏷️ object detection
-- [SurgFlow: Discrete-Continuous Flow Matching for Plausible Surgical Scene Graphs](https://arxiv.org/abs/2612.45441) (`cs.CV`) · 🏷️ vision-language
-- [Probabilistic Reasoning Over Visual Evidence for Compositional VQA](https://arxiv.org/abs/2612.45335) (`cs.CV`, `cs.AI`, `cs.LG`) · 🏷️ VLM
-- [Comparative Performance Analysis of Classical and AI-Based Launch Adapter Ring Detection for Robotic On-Orbit Servicing](https://arxiv.org/abs/2612.45295) (`cs.RO`, `cs.CV`) · 🏷️ object detection
-- [Benchmarking Zero-Shot RGB-Thermal Visual Grounding with Multimodal Large Language Models](https://arxiv.org/abs/2612.45206) (`cs.CV`) · 🏷️ vision-language
-- [Internet of Artifacts: An Artifact-Centric Paradigm for Networked Autonomous AI Systems](https://arxiv.org/abs/2612.44684) (`cs.NI`, `cs.AI`, `cs.MA`) · 🏷️ AI agent
-- [GoodRUA: A Practical Recipe for Efficient Post-Training of Robot-Use Agents](https://arxiv.org/abs/2612.44628) (`cs.RO`, `cs.AI`, `cs.LG`) · 🏷️ vision-language
-- [GameLoop: Recurrent Decision Model for Real-Time Visual Game Control](https://arxiv.org/abs/2612.44595) (`cs.AI`) · 🏷️ vision-language
-- [Where Cross-Modal Reasoning Distillation Hurts, and How to Undo It](https://arxiv.org/abs/2612.44510) (`cs.LG`, `cs.CL`, `cs.CV`) · 🏷️ vision-language
-- [Structure over Appearance: Label-Efficient Pretraining for Neural Radiance Fields](https://arxiv.org/abs/2612.44466) (`cs.CV`, `cs.LG`) · 🏷️ object detection
-- [Fixed-Group Temporal Compression Breaks Cross-Shot Binding](https://arxiv.org/abs/2612.44438) (`cs.CL`, `cs.CV`) · 🏷️ VLM
-- [Failure-Driven Flywheel](https://arxiv.org/abs/2612.46009) (`cs.RO`, `cs.LG`) · 🏷️ vision-language
-- [XMan-VLA: Training and Execution Recipesfor Everyday Humanoid Manipulation](https://arxiv.org/abs/2612.44350) (`cs.RO`, `cs.AI`) · 🏷️ vision-language
-- [When Every Layer Says Success: Independent Measurement of Silent Policy Misses in Cross-System AI Workflows](https://arxiv.org/abs/2612.44307) (`cs.AI`) · 🏷️ AI agent
-- [mdx-MaaS: A Scalable AI Inference Service on the Academic Cloud mdx](https://arxiv.org/abs/2612.44181) (`cs.DC`, `cs.LG`) · 🏷️ vision-language
-- [STaR-VL: Capability-Aligned Reinforcement Learning for Visual-Temporal Memory](https://arxiv.org/abs/2612.44164) (`cs.CV`) · 🏷️ vision-language
-- [PATROL-VL: Dual-Rate Surveillance Video Inspection and Stateless Explicit-Window Question Answering via Drift-Free Anchored Motion Potentials](https://arxiv.org/abs/2612.44094) (`cs.CV`, `cs.LG`) · 🏷️ VLM
-- [How Long Is Long-Horizon? What the Label Tells Us About Task Length for LLM Agents](https://arxiv.org/abs/2612.43913) (`cs.CL`, `cs.AI`, `cs.DL`) · 🏷️ AI agent
-- [Rule-Faithful Schema Filling for Subject-Aware Distractor Localization](https://arxiv.org/abs/2612.43666) (`cs.CV`) · 🏷️ vision-language
-- [Does Synthesized Audio Help Action Recognition Beyond Its Predicted Label?](https://arxiv.org/abs/2612.43522) (`cs.CV`) · 🏷️ vision-language
-- [PolarityVQA: A Diagnostic Benchmark and Reliability-Aware Protocol for Multi-Object Attribute Binding in Text-to-Image Evaluation](https://arxiv.org/abs/2612.43493) (`cs.CV`) · 🏷️ VLM
-- [From VLA to WAM: Rethinking Hardware Architecture Design for Embodied AI](https://arxiv.org/abs/2612.43411) (`cs.AR`, `cs.LG`) · 🏷️ vision-language
+- [MoganOCR-TR and TurkishOCR-Bench: A Vision-Language OCR Model and a Page-Level Benchmark for Turkish Document Parsing](https://arxiv.org/abs/2612.41708) (`HF Daily`) · 🔥 HF: 2 · 💻 [Code](https://github.com/moganai/TurkishOCR-Bench) · 🏷️ vision-language
+- [Does Zooming In Move the Camera? Testing the Focal-Length Invariance of Metric Spatial Answers in Vision-Language Models](https://arxiv.org/abs/2612.47983) (`cs.CV`) · 🏷️ vision-language, VLM
+- [Elastic Unified-Memory Co-Packing: Bidirectional KV-Sandbox Slab Swapping and Lifecycle-Aware Admission for Local AI Agent Fleets](https://arxiv.org/abs/2612.47674) (`cs.DC`, `cs.AI`, `cs.MA`) · 🏷️ VLM, AI agent
+- [ShaderArt: Image-Conditioned Shader Code Generation with Vision-Language Models](https://arxiv.org/abs/2612.47350) (`cs.CV`, `cs.CL`, `cs.GR`) · 🏷️ vision-language, VLM
+- [WeaveWAM: Weaving Public Human and Robotic Data into a Causal World Action Model](https://arxiv.org/abs/2612.48085) (`cs.RO`, `cs.AI`, `cs.CV`) · 🔥 HF: 1 · 🏷️ VLM
+- [Judge the Image, Not the Words: Label-Free Self-Distillation against Text Bias in VLM Quality Judges](https://arxiv.org/abs/2612.49023) (`cs.CV`) · 🏷️ vision-language, VLM
+- [Adversarially Robust Failure Monitoring for Vision--Language--Action Policies](https://arxiv.org/abs/2612.48217) (`stat.ML`, `cs.LG`) · 🏷️ vision-language
+- [Uncertainty-Aware Risk Control for AI Agents](https://arxiv.org/abs/2612.48205) (`cs.AI`, `cs.CL`, `cs.LG`) · 🏷️ AI agent
+- [Prune in Token Space, Recover in Logit Space: Residual Visual Compression for Efficient Diffusion VLMs](https://arxiv.org/abs/2612.48193) (`cs.CV`, `cs.AI`, `cs.LG`) · 🏷️ vision-language, VLM
+- [The Visibility Trap: Visual Decoys Amplify Sycophancy in Vision-Language Models](https://arxiv.org/abs/2612.48087) (`cs.CV`) · 🏷️ vision-language
+- [BasisMerge: Continual Merging of Vision-Language-Action Policies with Protected Singular Subspaces](https://arxiv.org/abs/2612.47872) (`cs.RO`, `cs.LG`) · 🏷️ vision-language
+- [ChrestoMed: Designing the Dataset to train a 2B Vision-Language Model for the MMBU Challenge](https://arxiv.org/abs/2612.47743) (`cs.CV`) · 🏷️ vision-language
+- [Distilling vision-language models into satellite classifiers without expert labels as training targets](https://arxiv.org/abs/2612.47679) (`physics.geo-ph`, `cs.CV`) · 🏷️ vision-language
+- [Robustness Margins for Local Visual Perturbations in Vision-Language-Action Policies with Flow Matching](https://arxiv.org/abs/2612.47505) (`cs.RO`, `cs.LG`) · 🏷️ vision-language
+- [Do Successful World Model Rollouts Survive Action Replay? A Paired Analysis of Vision-Language-Action Policies in LIBERO](https://arxiv.org/abs/2612.47436) (`cs.RO`, `cs.AI`, `cs.LG`) · 🏷️ vision-language
+- [DECOY: Decoy Image Pairs for Robust Vision-Language Judge Rewards](https://arxiv.org/abs/2612.47409) (`cs.CV`, `cs.CL`, `cs.LG`) · 🏷️ vision-language
+- [AI Agents Replacing Human Players: Application in Game Balancing](https://arxiv.org/abs/2612.48927) (`cs.AI`) · 🏷️ AI agent
+- [Self-evolving AI agents acquire and transfer experimental know-how](https://arxiv.org/abs/2612.48797) (`physics.optics`, `cs.AI`, `quant-ph`) · 🏷️ AI agent
+- [Automated Pre-Inspection of Building Energy Efficiency from Street-View Imagery](https://arxiv.org/abs/2612.48949) (`cs.CV`, `cs.LG`) · 🏷️ vision-language, VLM
+- [FidOpt: A frictionless research exchange for biomedical imaging](https://arxiv.org/abs/2612.48856) (`cs.CV`, `cs.LG`) · 💻 [Code](https://github.com/fideus-labs/fidopt) · 🏷️ AI agent
+- [What Improves a Native Vector Illustration Generator? An Empirical Study of a Set-Flow Model Developed under 43 Blind Pairwise Tests](https://arxiv.org/abs/2612.48847) (`cs.CV`, `cs.GR`) · 💻 [Code](https://github.com/LBK888/DreamDraw) · 🏷️ vision-language
+- [Adapt Part of the Way: Class Text as a Prior for Few-Shot Self-Supervised Vision Models](https://arxiv.org/abs/2612.48575) (`cs.CV`) · 💻 [Code](https://github.com/DanielShalam/TAP) · 🏷️ vision-language
+- [Task-Bound, Claim-Rich Authentication for Agent-to-Agent Communication](https://arxiv.org/abs/2612.48473) (`cs.CR`, `cs.AI`, `cs.MA`) · 💻 [Code](https://github.com/a2aproject/experimental-ext-cratb-auth) · 🏷️ AI agent
+- [Robust Judges for Detecting Hallucinations and Biases in Multi-modal Educational Exams](https://arxiv.org/abs/2612.48457) (`cs.AI`) · 🏷️ object detection, VLM
+- [Keep the Detail, Leave the Light: RGB-NIR Fusion for Depth at Night and under Overexposure](https://arxiv.org/abs/2612.48091) (`eess.IV`, `cs.CV`) · 💻 [Code](https://github.com/Darhan7/LaminaFuse) · 🏷️ 3D reconstruction
+- [Why does $π_0$ forget to speak? Model stitching locates different captioning failures in $π_0$ and $π_{0.5}$](https://arxiv.org/abs/2612.47722) (`cs.CV`) · 🏷️ vision-language, VLM
+- [What Clean Demonstrations Cannot Teach: Identifiability, Variance, and Contact Stability in Source-Only Bimanual Manipulation](https://arxiv.org/abs/2612.47340) (`cs.RO`, `cs.CV`, `cs.LG`) · 🏷️ vision-language, VLM
+- [A Unified 3D Generation Model for the Agent Era](https://arxiv.org/abs/2612.49085) (`cs.CV`) · 🏷️ 3D reconstruction
+- [Uncertainty-Guided Geo-Evidence Agentic Reranking for Ground-to-Satellite Geo-Localization with Limited Field of View](https://arxiv.org/abs/2612.48975) (`cs.CV`) · 🏷️ VLM
+- [Scaling Laws for Evaluation Ambiguity in AI Control](https://arxiv.org/abs/2612.48776) (`cs.AI`, `cs.LG`) · 🏷️ AI agent
+- [Replay-Consistent Is Not Correct: A Case Study and a Ground-Truth Test for Decision-Certificate Verifiers](https://arxiv.org/abs/2612.48620) (`cs.LG`) · 🏷️ AI agent
+- [When the Robot's Eye is Captured: Diagnosing and Suppressing Object-Anchored Visual Shortcuts in Deployed Robot Foundation Models](https://arxiv.org/abs/2612.48454) (`cs.RO`, `cs.CV`) · 🏷️ vision-language
+- [Unified video compression for human and machine vision](https://arxiv.org/abs/2612.48144) (`cs.CV`) · 🏷️ vision-language
+- [RoboMurphy: Benchmarking Closed-Loop Recovery of Robot-Use Agents under Chained Physical Traps](https://arxiv.org/abs/2612.47970) (`cs.RO`, `cs.AI`, `cs.CV`) · 🏷️ vision-language
+- [MotionFuse: Multi-Stream Motion Fusion for Motion Generation](https://arxiv.org/abs/2612.47675) (`cs.CV`) · 🏷️ VLM
+- [Bayesian Optimization for Full Scaling Analysis of Foundation Models](https://arxiv.org/abs/2612.47552) (`cs.LG`, `cs.AI`, `stat.ML`) · 🏷️ vision-language
+- [Machine Studying](https://arxiv.org/abs/2612.47254) (`cs.AI`, `cs.CL`, `cs.LG`) · 🏷️ AI agent
 
 </details>
 <!-- LATEST_DIGEST_END -->
@@ -172,6 +240,7 @@ Bản tin nghiên cứu khoa học tự động cập nhật mỗi sáng — gi�
 ## Lưu trữ gần đây
 
 <!-- ARCHIVE_INDEX_START -->
+- [2026-12-31](archive/2026-12/2026-12-31.md)
 - [2026-12-30](archive/2026-12/2026-12-30.md)
 <!-- ARCHIVE_INDEX_END -->
 

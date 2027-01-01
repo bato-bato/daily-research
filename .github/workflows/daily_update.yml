@@ -1,7 +1,7 @@
 name: Daily Research Digest
 
 on:
-  # Được kích hoạt tự động lúc 00:00 giờ Việt Nam hằng ngày qua workflow_dispatch
+  # Được kích hoạt tự động lúc 08:30 sáng giờ Việt Nam hằng ngày qua workflow_dispatch
   # (bỏ GitHub cron schedule để tránh chạy trùng lặp do trễ hàng đợi GitHub Actions).
   workflow_dispatch:
     inputs:

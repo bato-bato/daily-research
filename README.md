@@ -35,7 +35,7 @@ Bản tin nghiên cứu khoa học tự động cập nhật mỗi sáng — gi�
 
 ## Cách hoạt động
 
-- **Cập nhật tự động hằng ngày:** Bản tin mới được tổng hợp tự động lúc 00:00 (giờ Việt Nam) hằng ngày, giúp bạn nắm bắt nhanh các nghiên cứu mới mà không phải tự tìm kiếm thủ công.
+- **Cập nhật tự động mỗi sáng:** Bản tin mới được tổng hợp tự động lúc 08:30 sáng (giờ Việt Nam) hằng ngày, giúp bạn nắm bắt nhanh các nghiên cứu mới mà không phải tự tìm kiếm thủ công.
 - **Tổng hợp đa nguồn & chống trùng lặp:** Kết hợp bài mới công bố từ **arXiv** với các bài đang được cộng đồng quan tâm trên **Hugging Face Daily Papers** (kèm lượt bình chọn và liên kết mã nguồn nếu có), đồng thời loại bỏ bài đã xuất hiện trước đó để bản tin luôn mới.
 - **Sàng lọc sát chuyên môn:** Lọc đúng lĩnh vực và chủ đề quan tâm, loại bỏ nội dung ngoài phạm vi để giảm nhiễu giữa hàng trăm bài báo công bố mỗi ngày.
 - **Tóm tắt cô đọng bằng tiếng Việt:** Chọn lọc các bài nổi bật nhất để tóm tắt theo 3 ý chính (*Bài toán*, *Ý tưởng cốt lõi*, *Điểm nổi bật*), giúp đánh giá nhanh giá trị của từng bài trước khi đọc toàn văn — đồng thời vẫn liệt kê đầy đủ các bài liên quan khác ở cuối bản tin để không bỏ sót.
